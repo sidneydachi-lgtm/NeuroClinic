@@ -1,0 +1,16 @@
+{
+  "name": "NeuroClinic",
+  "short_name": "NeuroClinic",
+  "description": "Guia de bolso de neurologia: exame neurológico, fluxogramas, escalas e doses",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5fa",
+  "theme_color": "#283593",
+  "lang": "pt-BR",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

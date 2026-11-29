@@ -1,0 +1,440 @@
+// NeuroClinic — app
+(function () {
+  'use strict';
+
+  const app = document.getElementById('app');
+  const tituloEl = document.getElementById('titulo');
+  const voltarEl = document.getElementById('voltar');
+  const P = window.PROTOCOLOS;
+  const E = window.ESCALAS;
+  const EX = window.EXAME;
+
+  // ---------- utilidades ----------
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const norm = (s) => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  const fmt = (n, d = 1) => Number(n).toLocaleString('pt-BR', { maximumFractionDigits: d });
+  const store = {
+    get(k, def) { try { const v = localStorage.getItem('neuro:' + k); return v ? JSON.parse(v) : def; } catch (e) { return def; } },
+    set(k, v) { try { localStorage.setItem('neuro:' + k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } }
+  };
+
+  function toast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg; t.hidden = false;
+    clearTimeout(toast._t); toast._t = setTimeout(() => { t.hidden = true; }, 2600);
+  }
+
+  async function copiar(texto) {
+    try { await navigator.clipboard.writeText(texto); return true; }
+    catch (e) {
+      const ta = document.createElement('textarea'); ta.value = texto; document.body.appendChild(ta); ta.select();
+      let ok = false; try { ok = document.execCommand('copy'); } catch (e2) { /* */ }
+      ta.remove(); return ok;
+    }
+  }
+
+  function setTopo(titulo, aba, comVoltar) {
+    tituloEl.textContent = titulo;
+    voltarEl.hidden = !comVoltar;
+    document.querySelectorAll('.abas a').forEach((a) => a.classList.toggle('ativa', a.dataset.aba === aba));
+    window.scrollTo(0, 0);
+  }
+  voltarEl.addEventListener('click', () => { if (history.length > 1) history.back(); else location.hash = '#/'; });
+
+  // ---------- busca ----------
+  function buscar(q) {
+    const n = norm(q.trim());
+    if (!n) return [];
+    const res = [];
+    P.forEach((p) => {
+      const alvo = [p.nome, ...(p.siglas || [])].map(norm);
+      const exato = alvo.some((a) => a === n);
+      if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'p', item: p, peso: exato ? 0 : 1 });
+    });
+    E.forEach((e) => {
+      const alvo = [e.nome, ...(e.siglas || [])].map(norm);
+      const exato = alvo.some((a) => a === n);
+      if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'e', item: e, peso: exato ? 0 : 2 });
+    });
+    return res.sort((a, b) => a.peso - b.peso);
+  }
+
+  // ---------- telas ----------
+  function telaInicio() {
+    setTopo('NeuroClinic', 'inicio', false);
+    const grupos = {};
+    P.forEach((p) => { (grupos[p.cat] = grupos[p.cat] || []).push(p); });
+    const ordem = ['PS', 'Enfermaria/PS', 'Enfermaria', 'Imagem'];
+    const nomesGrupo = { 'PS': 'Emergências (PS)', 'Enfermaria/PS': 'PS e enfermaria', 'Enfermaria': 'Enfermaria', 'Imagem': 'Neuroimagem' };
+
+    app.innerHTML = `
+      <input id="q" class="busca" type="search" placeholder="Buscar: AVC, EME, HSA, NIHSS, SGB…" autocomplete="off">
+      <div id="res"></div>
+      <div id="padrao">
+        <h2>Acesso rápido</h2>
+        <div class="lista">
+          <a class="item" href="#/exame"><b>🩺 Exame neurológico guiado</b><small>Passo a passo + resumo pronto para a evolução</small></a>
+          <a class="item" href="#/e/nihss"><b>📊 NIHSS</b><small>Cálculo automático</small></a>
+          <a class="item" href="#/e/glasgow"><b>📊 Glasgow (GCS-P)</b><small>Com resposta pupilar</small></a>
+        </div>
+        ${ordem.filter((g) => grupos[g]).map((g) => `
+          <h2>${nomesGrupo[g]}</h2>
+          <div class="lista">${grupos[g].map(itemProtocolo).join('')}</div>`).join('')}
+        <p class="rodape">Ferramenta de apoio ao estudo e à prática. Confira doses e siga o protocolo da sua instituição.</p>
+      </div>`;
+
+    const q = document.getElementById('q');
+    const res = document.getElementById('res');
+    const padrao = document.getElementById('padrao');
+    q.addEventListener('input', () => {
+      const r = buscar(q.value);
+      if (!q.value.trim()) { res.innerHTML = ''; padrao.hidden = false; return; }
+      padrao.hidden = true;
+      res.innerHTML = r.length
+        ? `<div class="lista">${r.map((x) => x.tipo === 'p' ? itemProtocolo(x.item) : itemEscala(x.item)).join('')}</div>`
+        : `<p class="vazio">Nada encontrado para "${esc(q.value)}".<br><br><a class="btn claude" href="#/claude?q=${encodeURIComponent(q.value)}">Perguntar ao Claude</a></p>`;
+    });
+  }
+
+  const itemProtocolo = (p) => `<a class="item" href="#/p/${p.id}"><b>${esc(p.nome)}</b><small>${esc(p.resumo)}</small></a>`;
+  const itemEscala = (e) => `<a class="item" href="#/e/${e.id}"><b>📊 ${esc(e.nome)}</b><span class="tag">Escala</span></a>`;
+
+  function telaProtocolo(id) {
+    const p = P.find((x) => x.id === id);
+    if (!p) return telaInicio();
+    setTopo(p.nome, 'inicio', true);
+
+    const fluxo = p.fluxo.map((s, i) => `
+      ${i ? '<div class="seta">↓</div>' : ''}
+      <div class="passo ${s.tipo}">
+        <h3>${esc(s.t)}</h3>
+        <ul>${s.itens.map((it) => `<li>${esc(it)}</li>`).join('')}</ul>
+      </div>`).join('');
+
+    let html = `
+      <div class="card"><p class="resumo" style="margin:0">${esc(p.resumo)}</p></div>
+      ${p.calc ? '<div class="card" id="calc"></div>' : ''}
+      <div class="card"><div class="secao-tit">Fluxograma</div>${fluxo}</div>`;
+
+    if (p.contra) html += `
+      <div class="card"><details><summary>Contraindicações à trombólise (principais)</summary>
+        <ul class="simples" style="margin-top:8px">${p.contra.map((c) => `<li>${esc(c)}</li>`).join('')}</ul>
+      </details></div>`;
+
+    if (p.tabela) html += `
+      <div class="card"><div class="secao-tit">${esc(p.tabela.titulo)}</div>${tabela(p.tabela.cab, p.tabela.linhas)}</div>`;
+
+    if (p.exames && p.exames.length) html += `
+      <div class="card"><div class="secao-tit">Exames a solicitar</div>
+        <ul class="simples">${p.exames.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+        <div class="btns"><button class="btn sec" id="copiarEx">Copiar lista de exames</button></div>
+      </div>`;
+
+    if (p.meds && p.meds.length) html += `
+      <div class="card"><div class="secao-tit">Medicamentos</div>
+        ${p.meds.map((m) => `<div class="med"><b>${esc(m.n)}</b><span class="dose">${esc(m.d)}</span>${m.o ? `<small>${esc(m.o)}</small>` : ''}</div>`).join('')}
+      </div>`;
+
+    if (p.alertas) html += `<div class="card">${p.alertas.map((a) => `<div class="passo alerta"><h3>Atenção</h3><ul><li>${esc(a)}</li></ul></div>`).join('')}</div>`;
+
+    if (p.links) html += `
+      <div class="card"><div class="secao-tit">Imagens de exemplo</div>
+        <div class="btns">${p.links.map((l) => `<a class="btn sec" href="${l.u}" target="_blank" rel="noopener">${esc(l.t)} ↗</a>`).join('')}</div>
+      </div>`;
+
+    html += `
+      <div class="card"><div class="btns" style="margin:0">
+        <a class="btn claude" href="#/claude?ctx=${p.id}">💬 Perguntar ao Claude sobre um caso</a>
+      </div></div>
+      <div class="card fontes"><b>Fontes</b><ul class="simples">${p.fontes.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></div>`;
+
+    app.innerHTML = html;
+
+    const ce = document.getElementById('copiarEx');
+    if (ce) ce.addEventListener('click', async () => { if (await copiar(p.exames.join('\n'))) toast('Exames copiados'); });
+    if (p.calc === 'trombolise') calcTrombolise();
+    if (p.calc === 'eme') calcEME();
+  }
+
+  function tabela(cab, linhas) {
+    return `<div class="tabela-wrap"><table><thead><tr>${cab.map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>
+      <tbody>${linhas.map((l) => `<tr>${l.map((c) => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  }
+
+  // ---------- calculadoras ----------
+  function campoPeso(onChange) {
+    const peso = store.get('peso', '');
+    return {
+      html: `<label class="campo" for="peso">Peso (kg)</label><input id="peso" type="number" inputmode="decimal" min="1" max="300" placeholder="ex.: 70" value="${esc(peso)}">`,
+      bind() {
+        const el = document.getElementById('peso');
+        const f = () => { store.set('peso', el.value); onChange(parseFloat(String(el.value).replace(',', '.'))); };
+        el.addEventListener('input', f); f();
+      }
+    };
+  }
+  const linha = (a, b) => `<div class="linha"><span>${a}</span><b>${b}</b></div>`;
+
+  function calcTrombolise() {
+    const box = document.getElementById('calc');
+    const c = campoPeso((w) => {
+      const r = document.getElementById('cres');
+      if (!w || w <= 0) { r.innerHTML = '<p class="aviso">Informe o peso para calcular.</p>'; return; }
+      const alt = Math.min(0.9 * w, 90), bol = alt * 0.1, inf = alt - bol;
+      const tnk = Math.min(0.25 * w, 25);
+      r.innerHTML = `
+        <div class="secao-tit" style="margin-top:6px">Alteplase (1 mg/mL)</div>
+        ${linha('Dose total', fmt(alt) + ' mg')}
+        ${linha('Bolus em 1 min (10%)', fmt(bol) + ' mg = ' + fmt(bol) + ' mL')}
+        ${linha('Infusão em 60 min', fmt(inf) + ' mg = ' + fmt(inf) + ' mL/h')}
+        <div class="secao-tit" style="margin-top:12px">Tenecteplase (5 mg/mL)</div>
+        ${linha('Bolus único', fmt(tnk) + ' mg = ' + fmt(tnk / 5, 2) + ' mL')}
+        <p class="aviso">Alteplase máx. 90 mg; tenecteplase máx. 25 mg. Conferir a apresentação e a diluição do seu hospital. Descartar o excesso do frasco antes de iniciar.</p>`;
+    });
+    box.innerHTML = `<div class="secao-tit">Calculadora de trombólise</div>${c.html}<div id="cres" class="calc-res"></div>`;
+    c.bind();
+  }
+
+  function calcEME() {
+    const box = document.getElementById('calc');
+    const c = campoPeso((w) => {
+      const r = document.getElementById('cres');
+      if (!w || w <= 0) { r.innerHTML = '<p class="aviso">Informe o peso para calcular.</p>'; return; }
+      const dz1 = Math.min(0.15 * w, 10), dz2 = Math.min(0.2 * w, 10);
+      const mid = w > 40 ? 10 : 5;
+      const lev = Math.min(60 * w, 4500);
+      const fen = 20 * w, fenMin = Math.ceil(fen / 50);
+      const vpa = Math.min(40 * w, 3000);
+      const fb1 = 15 * w, fb2 = 20 * w;
+      r.innerHTML = `
+        <div class="secao-tit" style="margin-top:6px">1ª linha</div>
+        ${linha('Diazepam IV', (dz1 === dz2 ? fmt(dz2) : fmt(dz1) + '–' + fmt(dz2)) + ' mg (máx. 10)')}
+        ${linha('Midazolam IM', mid + ' mg')}
+        <div class="secao-tit" style="margin-top:12px">2ª linha (escolher 1)</div>
+        ${linha('Levetiracetam IV', fmt(lev, 0) + ' mg em 10–15 min')}
+        ${linha('Fenitoína IV', fmt(fen, 0) + ' mg em ≥ ' + fenMin + ' min')}
+        ${linha('Valproato IV', fmt(vpa, 0) + ' mg em 10 min')}
+        ${linha('Fenobarbital IV', fmt(fb1, 0) + '–' + fmt(fb2, 0) + ' mg')}
+        <p class="aviso">Fenitoína: até 50 mg/min (idoso/cardiopata 25 mg/min), só em SF 0,9%, com monitor. Ajustar levetiracetam de manutenção à função renal.</p>`;
+    });
+    box.innerHTML = `<div class="secao-tit">Calculadora de doses — estado de mal</div>${c.html}<div id="cres" class="calc-res"></div>`;
+    c.bind();
+  }
+
+  // ---------- exame neurológico ----------
+  function telaExame() {
+    setTopo('Exame neurológico', 'exame', false);
+    const sel = store.get('exame', {});
+    const obs = store.get('exameObs', {});
+
+    app.innerHTML = `
+      <div class="card"><p class="resumo" style="margin:0">Toque na opção de cada item. Já vem marcado o normal: mude só o que estiver alterado. No final, copie o resumo para a evolução.</p></div>
+      ${EX.map((s) => `
+        <div class="card">
+          <div class="secao-tit">${esc(s.titulo)}</div>
+          <details><summary>Como fazer</summary><div class="dica">${esc(s.dica)}</div></details>
+          ${s.campos.map((c, ci) => `
+            <label class="campo">${esc(c.rotulo)}</label>
+            <div class="opcoes">${c.opcoes.map((o, oi) => {
+              const k = s.id + ':' + ci; const atual = sel[k] || 0;
+              return `<button class="op ${atual === oi ? 'sel' : ''} ${oi === 0 ? 'normal' : ''}" data-k="${k}" data-i="${oi}">${esc(o)}</button>`;
+            }).join('')}</div>`).join('')}
+          <label class="campo">Observação</label>
+          <input type="text" data-obs="${s.id}" value="${esc(obs[s.id] || '')}" placeholder="opcional">
+        </div>`).join('')}
+      <div class="card">
+        <div class="secao-tit">Resumo para a evolução</div>
+        <div id="resumoEx" class="resumo-exame"></div>
+        <div class="btns">
+          <button class="btn" id="copiarResumo">📋 Copiar resumo</button>
+          <a class="btn claude" id="claudeExame" href="#/claude?ctx=exame">💬 Discutir este exame com o Claude</a>
+          <button class="btn sec" id="limpar">Limpar (voltar tudo ao normal)</button>
+        </div>
+      </div>`;
+
+    const atualizar = () => { document.getElementById('resumoEx').textContent = resumoExame(); };
+    app.querySelectorAll('.op').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k, i = Number(b.dataset.i);
+      sel[k] = i; store.set('exame', sel);
+      app.querySelectorAll(`.op[data-k="${k}"]`).forEach((x) => x.classList.toggle('sel', Number(x.dataset.i) === i));
+      atualizar();
+    }));
+    app.querySelectorAll('[data-obs]').forEach((inp) => inp.addEventListener('input', () => {
+      obs[inp.dataset.obs] = inp.value; store.set('exameObs', obs); atualizar();
+    }));
+    document.getElementById('copiarResumo').addEventListener('click', async () => { if (await copiar(resumoExame())) toast('Resumo copiado'); });
+    document.getElementById('limpar').addEventListener('click', () => { store.set('exame', {}); store.set('exameObs', {}); telaExame(); toast('Exame reiniciado'); });
+    atualizar();
+  }
+
+  function resumoExame() {
+    const sel = store.get('exame', {});
+    const obs = store.get('exameObs', {});
+    const linhas = EX.map((s) => {
+      const partes = s.campos.map((c, ci) => c.opcoes[sel[s.id + ':' + ci] || 0]).filter((t) => t && t !== '—');
+      let txt = partes.join(', ');
+      if (obs[s.id]) txt += '. ' + obs[s.id].trim();
+      return `${s.titulo}: ${txt.charAt(0).toUpperCase() + txt.slice(1)}.`;
+    });
+    return 'EXAME NEUROLÓGICO\n' + linhas.join('\n');
+  }
+
+  // ---------- escalas ----------
+  function telaEscalas() {
+    setTopo('Escalas', 'escalas', false);
+    app.innerHTML = `<div class="lista">${E.map((e) => `<a class="item" href="#/e/${e.id}"><b>${esc(e.nome)}</b><small>${esc((e.siglas || []).slice(0, 3).join(' · '))}</small></a>`).join('')}</div>
+      <p class="rodape">MoCA não incluída por ser de uso licenciado (mocacognition.com).</p>`;
+  }
+
+  function telaEscala(id) {
+    const e = E.find((x) => x.id === id);
+    if (!e) return telaEscalas();
+    setTopo(e.nome.split(/ — | \(/)[0], 'escalas', true);
+
+    if (e.tipo === 'info') {
+      app.innerHTML = `
+        <div class="card"><div class="secao-tit">${esc(e.nome)}</div>${tabela(e.cab, e.linhas)}</div>
+        ${e.extra ? `<div class="card"><div class="secao-tit">${esc(e.extra.titulo)}</div>${tabela(e.extra.cab, e.extra.linhas)}</div>` : ''}
+        <div class="card fontes">Fonte: ${esc(e.fonte)}</div>`;
+      return;
+    }
+
+    if (e.tipo === 'cam') {
+      app.innerHTML = `
+        <div class="card"><div class="secao-tit">${esc(e.nome)}</div>
+          ${e.itens.map((t, i) => `<label class="check"><input type="checkbox" data-i="${i}"> <span>${esc(t)}</span></label>`).join('')}
+        </div>
+        <div class="resultado" id="resCam"></div>
+        <div class="card fontes">Delirium = 1 + 2 + (3 ou 4). Fonte: ${esc(e.fonte)}</div>`;
+      const f = () => {
+        const v = [...app.querySelectorAll('input[type=checkbox]')].map((x) => x.checked);
+        const pos = v[0] && v[1] && (v[2] || v[3]);
+        document.getElementById('resCam').textContent = pos ? 'CAM POSITIVO — delirium. Procure a causa (protocolo Delirium).' : 'CAM negativo com os itens marcados.';
+      };
+      app.querySelectorAll('input[type=checkbox]').forEach((x) => x.addEventListener('change', f)); f();
+      return;
+    }
+
+    // soma
+    const idx = e.itens.map(() => 0);
+    app.innerHTML = `
+      ${e.itens.map((it, i) => `
+        <div class="card">
+          <div class="secao-tit">${esc(it.l)}</div>
+          <div class="opcoes col">${it.o.map((o, oi) => `
+            <button class="op ${oi === 0 ? 'sel' : ''}" data-i="${i}" data-o="${oi}"><span>${esc(o[1])}</span>${it.idx ? '' : `<span class="pts">${o[0]}</span>`}</button>`).join('')}
+          </div>
+        </div>`).join('')}
+      <div class="resultado" id="resEsc"></div>
+      <div class="btns"><button class="btn sec" id="copiarEsc">📋 Copiar resultado</button></div>
+      <div class="card fontes" style="margin-top:12px">Fonte: ${esc(e.fonte)}</div>`;
+
+    const calc = () => {
+      const v = e.itens.map((it, i) => it.o[idx[i]][0]);
+      const total = v.reduce((a, b) => a + b, 0);
+      return e.interp(total, v, idx);
+    };
+    const f = () => { document.getElementById('resEsc').textContent = calc(); };
+    app.querySelectorAll('.op').forEach((b) => b.addEventListener('click', () => {
+      const i = Number(b.dataset.i), o = Number(b.dataset.o);
+      idx[i] = o;
+      app.querySelectorAll(`.op[data-i="${i}"]`).forEach((x) => x.classList.toggle('sel', Number(x.dataset.o) === o));
+      f();
+    }));
+    document.getElementById('copiarEsc').addEventListener('click', async () => { if (await copiar(calc())) toast('Resultado copiado'); });
+    f();
+  }
+
+  // ---------- Perguntar ao Claude ----------
+  const MODELOS = [
+    { t: 'Interpretar exame de imagem', p: 'Vou anexar uma imagem de exame (sem dados do paciente). Descreva os achados de forma sistemática, diga o que não pode passar despercebido e quais diagnósticos diferenciais considerar. Lembre que vou confirmar com o laudo do radiologista.' },
+    { t: 'Discutir um caso', p: 'Caso: [idade, sexo, queixa, tempo de evolução, comorbidades, exame neurológico, exames]. Qual a localização provável da lesão, os principais diagnósticos diferenciais e a conduta inicial?' },
+    { t: 'Localizar a lesão', p: 'Achados do exame neurológico: [descreva]. Onde está a lesão (topografia) e por quê?' },
+    { t: 'Conduta / prescrição', p: 'Paciente com [diagnóstico], peso [kg], função renal [ClCr/creatinina]. Qual a conduta e a prescrição inicial, com doses?' },
+    { t: 'Me prepare para a visita', p: 'Vou apresentar um paciente com [diagnóstico] na visita da neurologia. Quais perguntas o staff provavelmente vai fazer e o que preciso saber?' }
+  ];
+
+  function telaClaude(params) {
+    setTopo('Perguntar ao Claude', 'claude', false);
+    let pre = '';
+    const ctx = params.get('ctx');
+    if (ctx === 'exame') pre = 'Discuta este exame neurológico: qual a topografia provável e os diagnósticos diferenciais?\n\n' + resumoExame();
+    else if (ctx) { const p = P.find((x) => x.id === ctx); if (p) pre = `Tema: ${p.nome}.\nCaso: `; }
+    if (params.get('q')) pre = params.get('q');
+
+    app.innerHTML = `
+      <div class="card">
+        <div class="secao-tit">Sua pergunta</div>
+        <label class="campo">Modelos prontos</label>
+        <div class="opcoes">${MODELOS.map((m, i) => `<button class="op" data-m="${i}">${esc(m.t)}</button>`).join('')}</div>
+        <label class="campo" for="perg">Pergunta</label>
+        <textarea id="perg" placeholder="Escreva sua dúvida ou o caso (sem nome do paciente)…">${esc(pre)}</textarea>
+        <label class="campo" for="img">Imagem do exame (opcional)</label>
+        <input id="img" type="file" accept="image/*">
+        <img id="prev" class="preview-img" hidden alt="Pré-visualização">
+        <p class="aviso">⚠️ Antes de enviar, confira se a imagem não mostra nome, prontuário, data de nascimento ou rosto do paciente.</p>
+        <div class="btns">
+          <button class="btn claude" id="enviar">💬 Enviar ao Claude</button>
+        </div>
+        <p class="aviso" id="comoFunciona">Com imagem: abre o menu de compartilhar — escolha o app do Claude. Sem imagem: abre o Claude com a pergunta já escrita.</p>
+      </div>`;
+
+    const perg = document.getElementById('perg');
+    const img = document.getElementById('img');
+    const prev = document.getElementById('prev');
+    app.querySelectorAll('[data-m]').forEach((b) => b.addEventListener('click', () => {
+      const m = MODELOS[Number(b.dataset.m)];
+      perg.value = perg.value.trim() ? perg.value.trim() + '\n\n' + m.p : m.p;
+      perg.focus();
+    }));
+    img.addEventListener('change', () => {
+      const f = img.files[0];
+      if (f) { prev.src = URL.createObjectURL(f); prev.hidden = false; } else prev.hidden = true;
+    });
+    document.getElementById('enviar').addEventListener('click', async () => {
+      const texto = montarPrompt(perg.value);
+      if (!perg.value.trim() && !img.files[0]) { toast('Escreva a pergunta ou anexe uma imagem'); return; }
+      const f = img.files[0];
+      if (f) {
+        if (navigator.canShare && navigator.canShare({ files: [f] })) {
+          try { await copiar(texto); await navigator.share({ files: [f], text: texto, title: 'NeuroClinic' }); return; }
+          catch (err) { if (err && err.name === 'AbortError') return; }
+        }
+        await copiar(texto);
+        toast('Texto copiado. No Claude, anexe a imagem e cole o texto.');
+        setTimeout(() => abrirClaude(''), 900);
+        return;
+      }
+      abrirClaude(texto);
+    });
+  }
+
+  function montarPrompt(p) {
+    return 'Sou residente de clínica médica, no rodízio de neurologia. Responda de forma prática, citando guidelines quando relevante.\n\n' + p.trim();
+  }
+  function abrirClaude(texto) {
+    const url = 'https://claude.ai/new' + (texto ? '?q=' + encodeURIComponent(texto) : '');
+    window.open(url, '_blank', 'noopener');
+  }
+
+  // ---------- roteador ----------
+  function rota() {
+    const h = location.hash.slice(1) || '/';
+    const [path, qs] = h.split('?');
+    const params = new URLSearchParams(qs || '');
+    const partes = path.split('/').filter(Boolean);
+    if (partes[0] === 'p') return telaProtocolo(partes[1]);
+    if (partes[0] === 'exame') return telaExame();
+    if (partes[0] === 'escalas') return telaEscalas();
+    if (partes[0] === 'e') return telaEscala(partes[1]);
+    if (partes[0] === 'claude') return telaClaude(params);
+    return telaInicio();
+  }
+  window.addEventListener('hashchange', rota);
+  rota();
+
+  // ---------- offline ----------
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+})();
