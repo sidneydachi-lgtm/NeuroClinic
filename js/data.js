@@ -217,6 +217,7 @@ window.PROTOCOLOS = [
 
   {
     id: 'coma',
+    figuras: ['pupilas', 'posturas'],
     nome: 'Rebaixamento do nível de consciência',
     siglas: ['RNC', 'rebaixamento', 'coma', 'sonolência', 'torpor', 'alteração do nível de consciência', 'HIC', 'herniação'],
     cat: 'Enfermaria/PS',
@@ -364,6 +365,7 @@ window.PROTOCOLOS = [
 
   {
     id: 'vertigem',
+    videos: [['Teste HINTS (head impulse, nistagmo, skew)', 'HINTS exam head impulse test nystagmus skew'], ['Manobra de Dix-Hallpike', 'manobra de Dix-Hallpike'], ['Manobra de Epley', 'manobra de Epley VPPB']],
     nome: 'Vertigem aguda (central × periférica)',
     siglas: ['vertigem', 'tontura', 'HINTS', 'VPPB', 'neurite vestibular', 'Dix-Hallpike', 'Epley', 'AVC de fossa posterior'],
     cat: 'PS',
@@ -409,6 +411,7 @@ window.PROTOCOLOS = [
 
   {
     id: 'fraqueza',
+    videos: [['Teste do gelo na miastenia', 'ice pack test myasthenia ptosis']],
     nome: 'Fraqueza aguda (medula, Guillain-Barré, miastenia)',
     siglas: ['fraqueza', 'tetraparesia', 'paraparesia', 'SGB', 'Guillain-Barré', 'miastenia', 'crise miastênica', 'compressão medular', 'mielopatia'],
     cat: 'Enfermaria/PS',
@@ -534,7 +537,7 @@ window.PROTOCOLOS = [
 // Cada seção: titulo, dica (como fazer), campos [{ rotulo, opcoes: [primeira = normal] }]
 window.EXAME = [
   {
-    id: 'mental', titulo: 'Estado mental e linguagem',
+    id: 'mental', figuras: [], video: 'exame do estado mental e da linguagem afasia exame neurológico', titulo: 'Estado mental e linguagem',
     dica: 'Nível de consciência: chame pelo nome, depois toque, depois estímulo doloroso (pressão no leito ungueal ou no trapézio). Orientação: nome, local, data. Linguagem: fala espontânea, nomear 2 objetos (caneta, relógio), repetir uma frase, obedecer a uma ordem simples e uma complexa.',
     campos: [
       { rotulo: 'Consciência', opcoes: ['vigil', 'sonolento, desperta ao chamado', 'torporoso, desperta à dor', 'comatoso'] },
@@ -544,7 +547,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'pc', titulo: 'Pares cranianos',
+    id: 'pc', figuras: ['pupilas', 'face'], video: 'exame dos pares cranianos exame neurológico', titulo: 'Pares cranianos',
     dica: 'Pupilas: tamanho e fotorreação direta e consensual. Campos visuais por confrontação (4 quadrantes). Movimentos oculares em "H" e procurar nistagmo. Face: franzir a testa, fechar os olhos com força, mostrar os dentes — paralisia central poupa a testa; periférica (Bell) pega a hemiface toda. Palato, voz, deglutição e língua.',
     campos: [
       { rotulo: 'Pupilas', opcoes: ['pupilas isocóricas e fotorreagentes', 'anisocoria (D > E)', 'anisocoria (E > D)', 'midríase bilateral arreativa', 'miose bilateral puntiforme'] },
@@ -555,7 +558,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'motor', titulo: 'Motor',
+    id: 'motor', figuras: ['pronacao'], video: 'exame neurológico força muscular manobra de Mingazzini Barré', titulo: 'Motor',
     dica: 'Inspecionar atrofia e fasciculações. Tônus: mover passivamente as articulações (espasticidade = canivete, piora com velocidade; rigidez = cano de chumbo/roda denteada). Força por grupo muscular (0–5, ver aba Escalas). Manobras deficitárias: braços estendidos com palmas para cima e olhos fechados (pronação = déficit sutil); Mingazzini nos membros inferiores.',
     campos: [
       { rotulo: 'Força', opcoes: ['força grau V nos quatro membros', 'hemiparesia à direita', 'hemiparesia à esquerda', 'paraparesia', 'tetraparesia', 'monoparesia'] },
@@ -565,7 +568,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'reflexos', titulo: 'Reflexos',
+    id: 'reflexos', figuras: ['babinski'], video: 'exame dos reflexos profundos e sinal de Babinski', titulo: 'Reflexos',
     dica: 'Bicipital (C5–6), tricipital (C7), patelar (L3–4), aquileu (S1). Compare lados. Graduação 0 a 4+ (aba Escalas). Cutâneo-plantar: estímulo da borda lateral do pé, do calcanhar para os dedos. Extensão do hálux = Babinski (lesão do neurônio motor superior).',
     campos: [
       { rotulo: 'Reflexos profundos', opcoes: ['reflexos profundos normoativos e simétricos (2+)', 'hiper-reflexia à direita', 'hiper-reflexia à esquerda', 'hiper-reflexia global', 'hiporreflexia global', 'arreflexia global'] },
@@ -573,14 +576,14 @@ window.EXAME = [
     ]
   },
   {
-    id: 'sens', titulo: 'Sensibilidade',
+    id: 'sens', figuras: [], video: 'exame neurológico da sensibilidade', titulo: 'Sensibilidade',
     dica: 'Dor (ponta romba de um palito) e tato, comparando lados e de distal para proximal. Vibração com diapasão de 128 Hz no hálux. Propriocepção: mover o hálux para cima/baixo com olhos fechados. Procurar nível sensitivo no tronco (lesão medular).',
     campos: [
       { rotulo: 'Sensibilidade', opcoes: ['sensibilidade preservada', 'hipoestesia dimidiada à direita', 'hipoestesia dimidiada à esquerda', 'nível sensitivo', 'hipoestesia em bota e luva', 'não avaliável'] }
     ]
   },
   {
-    id: 'coord', titulo: 'Coordenação e marcha',
+    id: 'coord', figuras: [], video: 'exame de coordenação Romberg index-nariz marcha exame neurológico', titulo: 'Coordenação e marcha',
     dica: 'Índex-nariz e calcanhar-joelho (dismetria = lesão cerebelar ipsilateral). Movimentos alternados rápidos (disdiadococinesia). Romberg: pés juntos, olhos fechados — cai só com olhos fechados = sensitivo (propriocepção); instável de olhos abertos = cerebelar. Marcha: normal, em tandem, na ponta e no calcanhar.',
     campos: [
       { rotulo: 'Coordenação', opcoes: ['provas index-nariz e calcanhar-joelho sem dismetria', 'dismetria à direita', 'dismetria à esquerda', 'dismetria bilateral', 'não avaliável'] },
@@ -589,7 +592,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'mening', titulo: 'Sinais meníngeos',
+    id: 'mening', figuras: [], video: 'sinais meníngeos rigidez de nuca Kernig Brudzinski exame', titulo: 'Sinais meníngeos',
     dica: 'Rigidez de nuca: flexão passiva do pescoço. Kernig: quadril e joelho a 90°, estender o joelho → dor/resistência. Brudzinski: flexão do pescoço provoca flexão dos quadris. Sensibilidade baixa: ausência não exclui meningite.',
     campos: [
       { rotulo: 'Sinais meníngeos', opcoes: ['sem sinais de irritação meníngea', 'rigidez de nuca', 'rigidez de nuca, Kernig e Brudzinski positivos'] }

@@ -145,3 +145,8 @@ details summary { cursor: pointer; color: var(--pri-2); font-size: 14px; font-we
 .sugestao { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--acao-bg); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; }
 .sug-txt { font-size: 18px; font-weight: 700; color: var(--pri-2); }
 .trocar { border: 1px solid var(--pri-2); background: var(--card); color: var(--pri-2); border-radius: 99px; padding: 6px 12px; font-size: 14px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+
+details.fig { margin-top: 10px; border: 1px solid var(--borda); border-radius: 10px; padding: 9px 11px; }
+.figura { color: var(--txt); background: var(--bg); border-radius: 10px; padding: 8px; margin-top: 8px; }
+.figura svg { width: 100%; height: auto; display: block; }
+.btn.video { margin-top: 8px; padding: 10px; font-size: 15px; }

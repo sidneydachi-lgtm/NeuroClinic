@@ -8,6 +8,11 @@
   const P = window.PROTOCOLOS;
   const E = window.ESCALAS;
   const EX = window.EXAME;
+  const yt = (q) => 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+  const figuraHTML = (id) => {
+    const f = (window.FIGURAS || {})[id]; if (!f) return '';
+    return `<details class="fig"><summary>🖼️ ${esc(window.FIGURAS_TIT[id])}</summary><div class="figura">${f.svg}</div><p class="dica">${esc(f.leg)}</p></details>`;
+  };
 
   // ---------- utilidades ----------
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -115,6 +120,10 @@
       <div class="card"><p class="resumo" style="margin:0">${esc(p.resumo)}</p></div>
       ${p.calc ? '<div class="card" id="calc"></div>' : ''}
       <div class="card"><div class="secao-tit">Fluxograma</div>${fluxo}</div>`;
+
+    if (p.figuras || p.videos) html += `<div class="card"><div class="secao-tit">Imagens e vídeos</div>
+      ${(p.figuras || []).map(figuraHTML).join('')}
+      ${p.videos ? `<div class="btns">${p.videos.map((v) => `<a class="btn sec" href="${yt(v[1])}" target="_blank" rel="noopener">▶️ ${esc(v[0])}</a>`).join('')}</div>` : ''}</div>`;
 
     if (p.contra) html += `
       <div class="card"><details><summary>Contraindicações à trombólise (principais)</summary>
@@ -232,7 +241,9 @@
       ${EX.map((s) => `
         <div class="card">
           <div class="secao-tit">${esc(s.titulo)}</div>
-          <details><summary>Como fazer</summary><div class="dica">${esc(s.dica)}</div></details>
+          <details><summary>Como fazer</summary><div class="dica">${esc(s.dica)}</div>
+            ${s.video ? `<a class="btn sec video" href="${yt(s.video)}" target="_blank" rel="noopener">▶️ Ver vídeos no YouTube</a>` : ''}</details>
+          ${(s.figuras || []).map(figuraHTML).join('')}
           ${s.campos.map((c, ci) => `
             <label class="campo">${esc(c.rotulo)}</label>
             <div class="opcoes">${c.opcoes.map((o, oi) => {
@@ -318,6 +329,7 @@
     // soma
     const idx = e.itens.map(() => 0);
     app.innerHTML = `
+      ${e.figuras ? `<div class="card">${e.figuras.map(figuraHTML).join('')}</div>` : ''}
       ${e.itens.map((it, i) => `
         <div class="card">
           <div class="secao-tit">${esc(it.l)}</div>

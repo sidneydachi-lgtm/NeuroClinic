@@ -5,7 +5,7 @@
 
 window.ESCALAS = [
   {
-    id: 'glasgow', nome: 'Escala de Coma de Glasgow (com resposta pupilar)', siglas: ['GCS', 'Glasgow', 'ECG', 'GCS-P'],
+    id: 'glasgow', figuras: ['posturas'], nome: 'Escala de Coma de Glasgow (com resposta pupilar)', siglas: ['GCS', 'Glasgow', 'ECG', 'GCS-P'],
     tipo: 'soma',
     itens: [
       { l: 'Abertura ocular', o: [[4, 'Espontânea'], [3, 'Ao som'], [2, 'À pressão'], [1, 'Ausente']] },
