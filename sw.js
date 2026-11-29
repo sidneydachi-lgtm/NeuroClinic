@@ -1,5 +1,5 @@
 // NeuroClinic — funciona offline. Mude a versão a cada atualização.
-const VERSAO = 'neuroclinic-v1';
+const VERSAO = 'neuroclinic-v2';
 const ARQUIVOS = [
   './', 'index.html', 'css/style.css', 'js/data.js', 'js/escalas.js', 'js/app.js',
   'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'

@@ -94,17 +94,17 @@ window.ESCALAS = [
     id: 'meem', nome: 'Mini-Exame do Estado Mental (MEEM)', siglas: ['MEEM', 'Mini-mental', 'MMSE', 'cognição', 'demência'],
     tipo: 'soma',
     itens: [
-      { l: 'Orientação temporal (dia da semana, dia, mês, ano, hora aproximada)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Orientação espacial (local, instituição, bairro/rua, cidade, estado)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Memória imediata (3 palavras)', o: [3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Atenção e cálculo (100 − 7, cinco vezes)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Evocação (3 palavras)', o: [3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Nomeação (relógio e caneta)', o: [2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Repetição ("Nem aqui, nem ali, nem lá")', o: [1, 0].map(n => [n, n + ' ponto(s)']) },
-      { l: 'Comando de 3 estágios', o: [3, 2, 1, 0].map(n => [n, n + ' pontos']) },
-      { l: 'Leitura ("Feche os olhos")', o: [1, 0].map(n => [n, n + ' ponto(s)']) },
-      { l: 'Escrever uma frase', o: [1, 0].map(n => [n, n + ' ponto(s)']) },
-      { l: 'Copiar o desenho (pentágonos)', o: [1, 0].map(n => [n, n + ' ponto(s)']) },
+      { l: 'Orientação temporal (dia da semana, dia, mês, ano, hora aproximada)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Orientação espacial (local, instituição, bairro/rua, cidade, estado)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Memória imediata (3 palavras)', extra: 'palavras', o: [3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Atenção e cálculo (100 − 7, cinco vezes)', o: [5, 4, 3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Evocação (3 palavras)', extra: 'palavras', o: [3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Nomeação (relógio e caneta)', o: [2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Repetição de frase', extra: 'frase', o: [1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Comando de 3 estágios', o: [3, 2, 1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Leitura ("Feche os olhos")', o: [1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Escrever uma frase', o: [1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
+      { l: 'Copiar o desenho (pentágonos)', o: [1, 0].map(n => [n, n + (n === 1 ? ' ponto' : ' pontos')]) },
       { l: 'Escolaridade (para o ponto de corte)', o: [[0, 'Analfabeto (corte 20)'], [0, '1–4 anos (corte 25)'], [0, '5–8 anos (corte 26,5)'], [0, '9–11 anos (corte 28)'], [0, '≥ 12 anos (corte 29)']], idx: true }
     ],
     interp: (t, v, idx) => {
@@ -178,4 +178,27 @@ window.ESCALAS = [
     },
     fonte: 'Medical Research Council, 1976'
   }
+];
+
+// Sugestões para o MEEM. A primeira de cada lista é a da versão brasileira validada (Brucki 2003).
+window.MEEM_PALAVRAS = [
+  ['carro', 'vaso', 'tijolo'],
+  ['sapato', 'banana', 'janela'],
+  ['cadeira', 'limão', 'gato'],
+  ['bola', 'caneca', 'árvore'],
+  ['mesa', 'cavalo', 'chave'],
+  ['pente', 'laranja', 'ônibus'],
+  ['vela', 'peixe', 'escada'],
+  ['livro', 'pato', 'colher'],
+  ['panela', 'rosa', 'trem'],
+  ['faca', 'sapo', 'chapéu'],
+  ['relógio', 'uva', 'navio'],
+  ['garfo', 'leão', 'sino']
+];
+window.MEEM_FRASES = [
+  'Nem aqui, nem ali, nem lá.',
+  'Nem hoje, nem amanhã, nem depois.',
+  'Sem se, nem mas, nem porém.',
+  'Nem cá, nem lá, nem acolá.',
+  'Nem antes, nem durante, nem depois.'
 ];

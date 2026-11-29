@@ -321,6 +321,8 @@
       ${e.itens.map((it, i) => `
         <div class="card">
           <div class="secao-tit">${esc(it.l)}</div>
+          ${it.extra ? `<div class="sugestao"><span class="sug-txt" data-extra="${it.extra}"></span><button class="trocar" data-trocar="${it.extra}">🔄 Trocar</button></div>
+          <p class="aviso" style="margin:0 0 8px">${it.extra === 'palavras' ? (i < 3 ? 'Diga as 3 palavras e peça para repetir. Avise que vai perguntar de novo depois.' : 'Mesmas palavras da memória imediata.') : 'Peça para repetir a frase exatamente.'}</p>` : ''}
           <div class="opcoes col">${it.o.map((o, oi) => `
             <button class="op ${oi === 0 ? 'sel' : ''}" data-i="${i}" data-o="${oi}"><span>${esc(o[1])}</span>${it.idx ? '' : `<span class="pts">${o[0]}</span>`}</button>`).join('')}
           </div>
@@ -335,6 +337,21 @@
       return e.interp(total, v, idx);
     };
     const f = () => { document.getElementById('resEsc').textContent = calc(); };
+    // sugestões de palavras/frase (MEEM): sempre 3 palavras na tela, as outras ficam escondidas
+    const sug = { palavras: store.get('meemPal', 0), frase: store.get('meemFrase', 0) };
+    const mostrarSug = () => {
+      app.querySelectorAll('[data-extra="palavras"]').forEach((el) => { el.textContent = (window.MEEM_PALAVRAS[sug.palavras] || []).join(' · '); });
+      app.querySelectorAll('[data-extra="frase"]').forEach((el) => { el.textContent = '"' + (window.MEEM_FRASES[sug.frase] || '') + '"'; });
+    };
+    app.querySelectorAll('[data-trocar]').forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.trocar;
+      const lista = k === 'palavras' ? window.MEEM_PALAVRAS : window.MEEM_FRASES;
+      sug[k] = (sug[k] + 1) % lista.length;
+      store.set(k === 'palavras' ? 'meemPal' : 'meemFrase', sug[k]);
+      mostrarSug();
+      toast(sug[k] === 0 ? 'Voltou à versão padrão validada' : (k === 'palavras' ? 'Novas palavras' : 'Nova frase'));
+    }));
+    mostrarSug();
     app.querySelectorAll('.op').forEach((b) => b.addEventListener('click', () => {
       const i = Number(b.dataset.i), o = Number(b.dataset.o);
       idx[i] = o;
