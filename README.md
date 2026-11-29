@@ -14,7 +14,7 @@ Guia de bolso de neurologia para o residente de clínica médica, para usar na e
 
 ## Instalar no celular
 
-1. Abra https://sidneydachi-lgtm.github.io/neuroclinic/ no navegador.
+1. Abra https://sidneydachi-lgtm.github.io/NeuroClinic/ no navegador.
 2. **Android (Chrome)**: menu ⋮ → "Adicionar à tela inicial".
    **iPhone (Safari)**: botão compartilhar → "Adicionar à Tela de Início".
 
