@@ -61,6 +61,7 @@
       const exato = alvo.some((a) => a === n);
       if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'e', item: e, peso: exato ? 0 : 2 });
     });
+    if (['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
     return res.sort((a, b) => a.peso - b.peso);
   }
 
@@ -78,6 +79,7 @@
       <div id="padrao">
         <h2>Acesso rápido</h2>
         <div class="lista">
+          <a class="item" href="#/mapa"><b>🧠 Mapa do AVC</b><small>Toque no território e veja a artéria e a síndrome</small></a>
           <a class="item" href="#/exame"><b>🩺 Exame neurológico guiado</b><small>Passo a passo + resumo pronto para a evolução</small></a>
           <a class="item" href="#/e/nihss"><b>📊 NIHSS</b><small>Cálculo automático</small></a>
           <a class="item" href="#/e/glasgow"><b>📊 Glasgow (GCS-P)</b><small>Com resposta pupilar</small></a>
@@ -96,7 +98,7 @@
       if (!q.value.trim()) { res.innerHTML = ''; padrao.hidden = false; return; }
       padrao.hidden = true;
       res.innerHTML = r.length
-        ? `<div class="lista">${r.map((x) => x.tipo === 'p' ? itemProtocolo(x.item) : itemEscala(x.item)).join('')}</div>`
+        ? `<div class="lista">${r.map((x) => x.tipo === 'm' ? '<a class="item" href="#/mapa"><b>🧠 Mapa do AVC</b><small>Territórios arteriais e síndromes</small></a>' : x.tipo === 'p' ? itemProtocolo(x.item) : itemEscala(x.item)).join('')}</div>`
         : `<p class="vazio">Nada encontrado para "${esc(q.value)}".<br><br><a class="btn claude" href="#/claude?q=${encodeURIComponent(q.value)}">Perguntar ao Claude</a></p>`;
     });
   }
@@ -118,6 +120,7 @@
 
     let html = `
       <div class="card"><p class="resumo" style="margin:0">${esc(p.resumo)}</p></div>
+      ${p.id === 'avci' ? '<a class="item" href="#/mapa" style="margin-bottom:12px"><b>🧠 Mapa do AVC</b><small>Territórios arteriais e síndromes — onde está a lesão?</small></a>' : ''}
       ${p.calc ? '<div class="card" id="calc"></div>' : ''}
       <div class="card"><div class="secao-tit">Fluxograma</div>${fluxo}</div>`;
 
@@ -446,6 +449,47 @@
     window.open(url, '_blank', 'noopener');
   }
 
+
+  // ---------- mapa do AVC ----------
+  function telaMapa(sel) {
+    setTopo('Mapa do AVC', 'inicio', true);
+    const M = window.MAPA_AVC, PA = window.MAPA_PATHS;
+    const vista = (nome, rot) => `
+      <div class="mapa-vista">
+        <svg viewBox="50 95 930 830" role="img" aria-label="${rot}">
+          <image href="img/cerebro-${nome}.jpg" x="0" y="0" width="1024" height="1024"/>
+          ${M.filter((a) => PA[nome][a.k]).map((a) => `<path class="terr ${sel === a.k ? 'on' : ''}" data-k="${a.k}" d="${PA[nome][a.k]}" fill="${a.c}" stroke="${a.c}" fill-rule="evenodd"/>`).join('')}
+        </svg>
+        <div class="mapa-rot">${rot}</div>
+      </div>`;
+    const a = M.find((x) => x.k === sel);
+    app.innerHTML = `
+      <div class="card">
+        ${vista('lateral', 'Vista lateral')}
+        ${vista('medial', 'Vista medial')}
+        <div class="opcoes" style="margin-top:8px">${M.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${x.k}</button>`).join('')}</div>
+      </div>
+      <div id="infoTerr">${a ? `
+        <div class="card" style="border:2px solid ${a.c}">
+          <div class="secao-tit" style="color:${a.c}">${esc(a.n)}</div>
+          <ul class="simples">${a.s.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
+          <div class="dica" style="margin-top:10px">💡 ${esc(a.dica)}</div>
+          <div class="btns"><a class="btn sec" href="#/p/avci">Protocolo AVC isquêmico</a></div>
+        </div>` : '<div class="card"><p class="resumo" style="margin:0">Toque em uma área colorida (ou nos botões) para ver a artéria e a síndrome clínica.</p></div>'}
+      </div>
+      <div class="card"><div class="secao-tit">Outras síndromes</div>
+        ${window.SINDROMES_EXTRAS.map((g) => `<details class="fig"><summary>${esc(g.t)}</summary><ul class="simples" style="margin-top:8px">${g.i.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}
+      </div>
+      <div class="card fontes"><b>Fontes</b><ul class="simples">${window.MAPA_FONTES.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
+        <p style="margin:6px 0 0">Territórios aproximados: há variação anatômica entre pessoas.</p></div>`;
+    app.querySelectorAll('[data-k]').forEach((el) => el.addEventListener('click', () => {
+      const k = el.dataset.k;
+      history.replaceState(null, '', '#/mapa' + (k === sel ? '' : '/' + k));
+      const y = window.scrollY; telaMapa(k === sel ? '' : k); window.scrollTo(0, y);
+      if (k !== sel) { const info = document.getElementById('infoTerr'); if (info && info.getBoundingClientRect().top > window.innerHeight - 120) info.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }));
+  }
+
   // ---------- roteador ----------
   function rota() {
     const h = location.hash.slice(1) || '/';
@@ -457,6 +501,7 @@
     if (partes[0] === 'escalas') return telaEscalas();
     if (partes[0] === 'e') return telaEscala(partes[1]);
     if (partes[0] === 'claude') return telaClaude(params);
+    if (partes[0] === 'mapa') return telaMapa(partes[1] || '');
     return telaInicio();
   }
   window.addEventListener('hashchange', rota);

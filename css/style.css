@@ -150,3 +150,11 @@ details.fig { margin-top: 10px; border: 1px solid var(--borda); border-radius: 1
 .figura { color: var(--txt); background: var(--bg); border-radius: 10px; padding: 8px; margin-top: 8px; }
 .figura svg { width: 100%; height: auto; display: block; }
 .btn.video { margin-top: 8px; padding: 10px; font-size: 15px; }
+
+.mapa-vista { position: relative; margin-bottom: 6px; }
+.mapa-vista svg { width: 100%; height: auto; display: block; border-radius: 10px; background: #fff; }
+.mapa-rot { position: absolute; left: 10px; bottom: 6px; font-size: 12px; color: #475569; background: rgba(255,255,255,.85); padding: 2px 8px; border-radius: 99px; }
+.terr { fill-opacity: .22; stroke-opacity: .7; stroke-width: 3; cursor: pointer; transition: fill-opacity .15s; }
+.terr.on { fill-opacity: .6; stroke-width: 7; stroke-opacity: 1; }
+.chip-terr { font-weight: 700; border-width: 2px; }
+.chip-terr.sel { color: #fff; }
