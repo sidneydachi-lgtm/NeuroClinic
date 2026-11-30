@@ -130,12 +130,23 @@
   </svg>`;
   const pronacaoLegenda = 'Manobra de Barré dos membros superiores (desvio pronador). Detecta paresia sutil de neurônio motor superior, antes de aparecer na força graduada. Para os membros inferiores, use Mingazzini: paciente deitado, quadris e joelhos a 90°; a perna parética cai primeiro.';
 
-  window.FIGURAS_TIT = { face: 'Paralisia facial central × periférica', pupilas: 'Alterações pupilares', posturas: 'Decorticação × descerebração', babinski: 'Sinal de Babinski', pronacao: 'Manobra deficitária (Barré)' };
+
+  // ---- ilustrações geradas no Gemini (conferidas) ----
+  const imgCols = (src, rot) => `<div class="fig-img"><img src="${src}" alt="" loading="lazy"><div class="fig-cols">${rot.map((r) => `<span>${r}</span>`).join('')}</div></div>`;
+  const imgRows = (src, rot) => `<div class="fig-img rows"><img src="${src}" alt="" loading="lazy">${rot.map((r, i) => `<span class="fig-tag" style="top:${i * 50 + 2}%">${r}</span>`).join('')}</div>`;
+  const pupGrid = `<div class="fig-grid">${[
+    ['Isocóricas', 'normal'], ['Anisocoria', 'pupila E dilatada: III nervo / herniação'],
+    ['Midríase bilateral', 'fixa: lesão grave de tronco, anticolinérgico'], ['Miose puntiforme', 'opioide, lesão pontina, organofosforado']
+  ].map((r, i) => `<figure><img src="img/ex-pupila${i}.jpg" alt="" loading="lazy"><figcaption><b>${r[0]}</b><br>${r[1]}</figcaption></figure>`).join('')}</div>`;
+
+  window.FIGURAS_TIT = { face: 'Paralisia facial central × periférica', pupilas: 'Alterações pupilares', posturas: 'Decorticação × descerebração', babinski: 'Sinal de Babinski', pronacao: 'Manobra deficitária (Barré)', meningeos: 'Kernig e Brudzinski', romberg: 'Teste de Romberg' };
   window.FIGURAS = {
     face: { svg: face, leg: faceLegenda },
-    pupilas: { svg: pupilas, leg: pupilasLegenda },
+    pupilas: { svg: pupGrid, leg: pupilasLegenda.replace('Os desenhos mostram', 'As imagens mostram') },
     posturas: { svg: posturas, leg: posturasLegenda },
-    babinski: { svg: babinski, leg: babinskiLegenda },
-    pronacao: { svg: pronacao, leg: pronacaoLegenda }
+    babinski: { svg: imgCols('img/ex-babinski.jpg', ['Flexão (normal)', 'Babinski (extensão)']), leg: babinskiLegenda.replace(' (linha tracejada)', '') },
+    pronacao: { svg: imgCols('img/ex-barre.jpg', ['Braço direito do paciente: prona e cai (parético)']), leg: pronacaoLegenda },
+    meningeos: { svg: imgRows('img/ex-meningeos.jpg', ['Kernig', 'Brudzinski']), leg: 'Kernig: com quadril e joelho a 90°, a extensão passiva do joelho provoca dor e resistência. Brudzinski: a flexão passiva do pescoço provoca flexão involuntária dos quadris e joelhos. São específicos, mas pouco sensíveis — a ausência não exclui meningite.' },
+    romberg: { svg: imgRows('img/ex-romberg.jpg', ['Olhos abertos: estável', 'Olhos fechados: cai']), leg: 'Paciente em pé, pés juntos, braços ao lado do corpo; observe 30–60 s com olhos abertos e depois fechados, sempre pronto para amparar. Romberg positivo = cai ou oscila muito SÓ de olhos fechados → déficit proprioceptivo (cordão posterior, neuropatia sensitiva, B12, tabes). Se já é instável de olhos abertos, pense em ataxia cerebelar (aí o Romberg não se aplica).' }
   };
 })();

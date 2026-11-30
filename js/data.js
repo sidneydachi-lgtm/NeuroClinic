@@ -583,7 +583,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'coord', figuras: [], video: 'exame de coordenação Romberg index-nariz marcha exame neurológico', titulo: 'Coordenação e marcha',
+    id: 'coord', figuras: ['romberg'], video: 'exame de coordenação Romberg index-nariz marcha exame neurológico', titulo: 'Coordenação e marcha',
     dica: 'Índex-nariz e calcanhar-joelho (dismetria = lesão cerebelar ipsilateral). Movimentos alternados rápidos (disdiadococinesia). Romberg: pés juntos, olhos fechados — cai só com olhos fechados = sensitivo (propriocepção); instável de olhos abertos = cerebelar. Marcha: normal, em tandem, na ponta e no calcanhar.',
     campos: [
       { rotulo: 'Coordenação', opcoes: ['provas index-nariz e calcanhar-joelho sem dismetria', 'dismetria à direita', 'dismetria à esquerda', 'dismetria bilateral', 'não avaliável'] },
@@ -592,7 +592,7 @@ window.EXAME = [
     ]
   },
   {
-    id: 'mening', figuras: [], video: 'sinais meníngeos rigidez de nuca Kernig Brudzinski exame', titulo: 'Sinais meníngeos',
+    id: 'mening', figuras: ['meningeos'], video: 'sinais meníngeos rigidez de nuca Kernig Brudzinski exame', titulo: 'Sinais meníngeos',
     dica: 'Rigidez de nuca: flexão passiva do pescoço. Kernig: quadril e joelho a 90°, estender o joelho → dor/resistência. Brudzinski: flexão do pescoço provoca flexão dos quadris. Sensibilidade baixa: ausência não exclui meningite.',
     campos: [
       { rotulo: 'Sinais meníngeos', opcoes: ['sem sinais de irritação meníngea', 'rigidez de nuca', 'rigidez de nuca, Kernig e Brudzinski positivos'] }

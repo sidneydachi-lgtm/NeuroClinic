@@ -158,3 +158,13 @@ details.fig { margin-top: 10px; border: 1px solid var(--borda); border-radius: 1
 .terr.on { fill-opacity: .6; stroke-width: 7; stroke-opacity: 1; }
 .chip-terr { font-weight: 700; border-width: 2px; }
 .chip-terr.sel { color: #fff; }
+
+.fig-img { position: relative; background: #fff; border-radius: 10px; overflow: hidden; }
+.fig-img img { width: 100%; display: block; }
+.fig-cols { display: flex; color: #1c1f2e; font-size: 13px; font-weight: 700; text-align: center; padding: 6px 4px; }
+.fig-cols span { flex: 1; }
+.fig-tag { position: absolute; left: 8px; background: rgba(40,53,147,.88); color: #fff; font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 99px; }
+.fig-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.fig-grid figure { margin: 0; background: #fff; border-radius: 8px; overflow: hidden; }
+.fig-grid img { width: 100%; display: block; }
+.fig-grid figcaption { font-size: 11.5px; color: #1c1f2e; padding: 4px 6px 6px; line-height: 1.3; }

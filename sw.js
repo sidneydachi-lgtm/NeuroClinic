@@ -1,7 +1,7 @@
 // NeuroClinic — funciona offline. Mude a versão a cada atualização.
-const VERSAO = 'neuroclinic-v6';
+const VERSAO = 'neuroclinic-v7';
 const ARQUIVOS = [
-  './', 'index.html', 'css/style.css', 'js/data.js', 'js/escalas.js', 'js/figuras.js', 'js/mapa.js', 'img/cerebro-lateral.jpg', 'img/cerebro-medial.jpg', 'js/app.js',
+  './', 'index.html', 'css/style.css', 'js/data.js', 'js/escalas.js', 'js/figuras.js', 'js/mapa.js', 'img/cerebro-lateral.jpg', 'img/cerebro-medial.jpg', 'img/ex-babinski.jpg', 'img/ex-barre.jpg', 'img/ex-meningeos.jpg', 'img/ex-romberg.jpg', 'img/ex-pupila0.jpg', 'img/ex-pupila1.jpg', 'img/ex-pupila2.jpg', 'img/ex-pupila3.jpg', 'js/app.js',
   'manifest.json', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'
 ];
 
