@@ -133,20 +133,21 @@
 
   // ---- ilustrações geradas no Gemini (conferidas) ----
   const imgCols = (src, rot) => `<div class="fig-img"><img src="${src}" alt="" loading="lazy"><div class="fig-cols">${rot.map((r) => `<span>${r}</span>`).join('')}</div></div>`;
-  const imgRows = (src, rot) => `<div class="fig-img rows"><img src="${src}" alt="" loading="lazy">${rot.map((r, i) => `<span class="fig-tag" style="top:${i * 50 + 2}%">${r}</span>`).join('')}</div>`;
+  const imgRows = (src, rot, lado = 'left') => `<div class="fig-img rows"><img src="${src}" alt="" loading="lazy">${rot.map((r, i) => `<span class="fig-tag" style="top:${i * 50 + 2}%;${lado}:8px">${r}</span>`).join('')}</div>`;
   const pupGrid = `<div class="fig-grid">${[
     ['Isocóricas', 'normal'], ['Anisocoria', 'pupila E dilatada: III nervo / herniação'],
     ['Midríase bilateral', 'fixa: lesão grave de tronco, anticolinérgico'], ['Miose puntiforme', 'opioide, lesão pontina, organofosforado']
   ].map((r, i) => `<figure><img src="img/ex-pupila${i}.jpg" alt="" loading="lazy"><figcaption><b>${r[0]}</b><br>${r[1]}</figcaption></figure>`).join('')}</div>`;
 
-  window.FIGURAS_TIT = { face: 'Paralisia facial central × periférica', pupilas: 'Alterações pupilares', posturas: 'Decorticação × descerebração', babinski: 'Sinal de Babinski', pronacao: 'Manobra deficitária (Barré)', meningeos: 'Kernig e Brudzinski', romberg: 'Teste de Romberg' };
+  window.FIGURAS_TIT = { face: 'Paralisia facial central × periférica', pupilas: 'Alterações pupilares', posturas: 'Decorticação × descerebração', babinski: 'Sinal de Babinski', pronacao: 'Manobra deficitária (Barré)', meningeos: 'Kernig e Brudzinski', romberg: 'Teste de Romberg', dixhallpike: 'Manobra de Dix-Hallpike' };
   window.FIGURAS = {
-    face: { svg: face, leg: faceLegenda },
+    face: { svg: imgCols('img/ex-face.jpg', ['Central', 'Periférica']), leg: faceLegenda.replace('Paralisia da hemiface DIREITA do paciente (à esquerda na imagem), pedindo para franzir a testa e mostrar os dentes.', 'Lesão do lado DIREITO do paciente (à esquerda na imagem), sorrindo e levantando as sobrancelhas.') },
     pupilas: { svg: pupGrid, leg: pupilasLegenda.replace('Os desenhos mostram', 'As imagens mostram') },
-    posturas: { svg: posturas, leg: posturasLegenda },
+    posturas: { svg: imgRows('img/ex-posturas.jpg', ['Decorticação — M3', 'Descerebração — M2'], 'right'), leg: 'Decorticação: braços fletidos sobre o tórax, punhos fechados, pernas estendidas — lesão acima do tronco (hemisférios, cápsula interna). Descerebração: braços estendidos e em pronação, pescoço em extensão — lesão no tronco (mesencéfalo/ponte) ou herniação, com pior prognóstico. No Glasgow, use a melhor resposta motora em qualquer membro.' },
     babinski: { svg: imgCols('img/ex-babinski.jpg', ['Flexão (normal)', 'Babinski (extensão)']), leg: babinskiLegenda.replace(' (linha tracejada)', '') },
     pronacao: { svg: imgCols('img/ex-barre.jpg', ['Braço direito do paciente: prona e cai (parético)']), leg: pronacaoLegenda },
     meningeos: { svg: imgRows('img/ex-meningeos.jpg', ['Kernig', 'Brudzinski']), leg: 'Kernig: com quadril e joelho a 90°, a extensão passiva do joelho provoca dor e resistência. Brudzinski: a flexão passiva do pescoço provoca flexão involuntária dos quadris e joelhos. São específicos, mas pouco sensíveis — a ausência não exclui meningite.' },
+    dixhallpike: { svg: imgRows('img/ex-dixhallpike.jpg', ['1. Sentado, cabeça girada 45°', '2. Deitado, cabeça pendente']), leg: 'Gire a cabeça 45° para o lado testado e deite o paciente rapidamente, com a cabeça pendente uns 20° abaixo da maca. Observe os olhos por 30–40 s. Positivo (VPPB de canal posterior do lado testado): após alguns segundos de latência, nistagmo torcional batendo para o ouvido de baixo e para cima, com vertigem, durando menos de 1 min e que diminui ao repetir. Teste os dois lados. Positivo → manobra de Epley do mesmo lado. Nistagmo sem latência, vertical para baixo ou que não cansa → pense em causa central.' },
     romberg: { svg: imgRows('img/ex-romberg.jpg', ['Olhos abertos: estável', 'Olhos fechados: cai']), leg: 'Paciente em pé, pés juntos, braços ao lado do corpo; observe 30–60 s com olhos abertos e depois fechados, sempre pronto para amparar. Romberg positivo = cai ou oscila muito SÓ de olhos fechados → déficit proprioceptivo (cordão posterior, neuropatia sensitiva, B12, tabes). Se já é instável de olhos abertos, pense em ataxia cerebelar (aí o Romberg não se aplica).' }
   };
 })();

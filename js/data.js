@@ -365,6 +365,7 @@ window.PROTOCOLOS = [
 
   {
     id: 'vertigem',
+    figuras: ['dixhallpike'],
     videos: [['Teste HINTS (head impulse, nistagmo, skew)', 'HINTS exam head impulse test nystagmus skew'], ['Manobra de Dix-Hallpike', 'manobra de Dix-Hallpike'], ['Manobra de Epley', 'manobra de Epley VPPB']],
     nome: 'Vertigem aguda (central × periférica)',
     siglas: ['vertigem', 'tontura', 'HINTS', 'VPPB', 'neurite vestibular', 'Dix-Hallpike', 'Epley', 'AVC de fossa posterior'],
