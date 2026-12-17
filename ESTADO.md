@@ -2,7 +2,7 @@
 
 > Arquivo de retomada. Numa conversa nova com o Claude, diga "continua o NeuroClinic" e peça para ler este arquivo primeiro. Atualizar ao fim de cada sessão de trabalho.
 
-**Última atualização:** 02/12/2026, cache `neuroclinic-v8`
+**Última atualização:** 17/12/2026, cache `neuroclinic-v9`
 
 ## O que é
 Guia de bolso de neurologia para o rodízio de neurologia da residência, que começou em 01/12/2026. Para usar na enfermaria e no PS.
@@ -13,7 +13,7 @@ Guia de bolso de neurologia para o rodízio de neurologia da residência, que co
 ## O que já está pronto
 - Exame neurológico guiado, com resumo para copiar na evolução, ilustrações do Gemini (Babinski, pupilas, Barré, Kernig/Brudzinski, Romberg, paralisia facial, posturas, Dix-Hallpike) e links de vídeos.
 - Fluxogramas: AVC isquêmico e hemorrágico, HSA, crise convulsiva e estado de mal, rebaixamento de consciência, cefaleia, meningite e encefalite, vertigem (HINTS), fraqueza aguda, delirium e leitura da TC.
-- Mapa do AVC: territórios arteriais clicáveis (vistas lateral e medial) e síndromes.
+- Mapa do AVC com 3 camadas: Territórios (lateral e medial), Áreas funcionais (Broca, Wernicke, motor, sensitivo, campo ocular, parietal, pré-frontal, visual, cerebelo, tronco) e Cortes (axial nos núcleos da base + mesencéfalo, ponte e bulbo com Weber, Claude/Benedikt, Parinaud, Foville/FLM, Millard-Gubler/locked-in, AICA, Wallenberg, Dejerine). Ideia inspirada no atlas The Folded Mind, com conteúdo e imagens próprios.
 - Escalas (Glasgow, NIHSS, ABCD², ICH, CAM, MEEM com sugestão de palavras e frase, Rankin, Hunt-Hess/WFNS/Fisher, MRC, reflexos) e calculadoras (trombólise, estado de mal).
 - Botão "Perguntar ao Claude", que abre o app do Claude em vez de integrar por API.
 
@@ -23,6 +23,7 @@ Guia de bolso de neurologia para o rodízio de neurologia da residência, que co
 
 ## Ideias em aberto
 - Testar no dia a dia do rodízio e ajustar o que faltar.
+- Possível: imagem de Mingazzini (o Gemini repetiu a errada duas vezes).
 
 ## Como funciona o código
 - `js/data.js`: protocolos e conteúdo clínico.
