@@ -39,7 +39,8 @@ window.PROTOCOLOS = [
         'Basilar → trombectomia até 24 h (benefício nos estudos com NIHSS ≥ 10).',
         'M2 proximal dominante → trombectomia razoável até 6 h em casos selecionados.',
         'M2 não dominante, M3/M4, ACA ou ACP (vasos médios e distais) → trombectomia NÃO recomendada: trombólise IV se elegível + cuidados de unidade de AVC.',
-        'Sem oclusão visível → cuidados de unidade de AVC.'
+        'Sem oclusão visível → cuidados de unidade de AVC.',
+        'Veja os segmentos no Mapa do AVC → aba Vasos.'
       ]},
       { t: '5. Pressão arterial', tipo: 'acao', itens: [
         'Antes da trombólise: < 185/110. Após: < 180/105 nas primeiras 24 h.',

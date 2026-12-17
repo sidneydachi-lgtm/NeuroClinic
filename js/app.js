@@ -61,7 +61,7 @@
       const exato = alvo.some((a) => a === n);
       if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'e', item: e, peso: exato ? 0 : 2 });
     });
-    if (n.length >= 3 && ['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar', 'broca', 'wernicke', 'capsula', 'talamo', 'putamen', 'ponte', 'bulbo', 'mesencefalo', 'foville', 'locked', 'parinaud', 'gerstmann', 'negligencia', 'cerebelo', 'corte'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
+    if (n.length >= 3 && ['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar', 'broca', 'wernicke', 'capsula', 'talamo', 'putamen', 'ponte', 'bulbo', 'mesencefalo', 'foville', 'locked', 'parinaud', 'gerstmann', 'negligencia', 'cerebelo', 'corte', 'm1', 'm2', 'm3', 'm4', 'segmento', 'trombectomia', 'lenticulo', 'carotida', 'vaso'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
     return res.sort((a, b) => a.peso - b.peso);
   }
 
@@ -454,7 +454,7 @@
 
   // ---------- mapa do AVC ----------
   function telaMapa(camada, sel) {
-    camada = ['territorios', 'funcoes', 'cortes'].includes(camada) ? camada : 'territorios';
+    camada = ['territorios', 'vasos', 'funcoes', 'cortes'].includes(camada) ? camada : 'territorios';
     setTopo('Mapa do AVC', 'inicio', true);
     const PA = window.MAPA_PATHS, P2 = window.MAPA_PATHS2;
     const svg = (img, w, h, vb, rot, regs) => `
@@ -470,6 +470,10 @@
       itens = window.MAPA_AVC;
       const regs = (n) => itens.filter((a) => PA[n][a.k]).map((a) => ({ k: a.k, c: a.c, d: PA[n][a.k] }));
       vistas = svg('cerebro-lateral.jpg', 1024, 1024, '50 95 930 830', 'Vista lateral', regs('lateral')) + svg('cerebro-medial.jpg', 1024, 1024, '50 95 930 830', 'Vista medial', regs('medial'));
+    } else if (camada === 'vasos') {
+      itens = window.MAPA_VASOS;
+      vistas = svg('vaso-acm.jpg', 864, 1152, '190 200 640 900', 'Corte coronal — trajeto da ACM', itens.filter((a) => a.v === 'acm').map((a) => ({ k: a.k, c: a.c, d: window.MAPA_PATHS3.acm[a.k] })));
+      nota = '<p class="aviso" style="margin:6px 0 0">A conduta segue a diretriz AHA/ASA 2026. Veja também a tabela no protocolo de AVC isquêmico.</p>';
     } else if (camada === 'funcoes') {
       itens = window.MAPA_FUN;
       vistas = svg('cerebro-lateral.jpg', 1024, 1024, '50 95 930 830', 'Vista lateral — hemisfério esquerdo (dominante)', itens.map((a) => ({ k: a.k, c: a.c, d: P2.fun[a.k] })));
@@ -484,19 +488,19 @@
       nota = '<p class="aviso" style="margin:6px 0 0">Tronco: frente do tronco voltada para baixo; a lesão está desenhada de um lado só.</p>';
     }
     const a = itens.find((x) => x.k === sel);
-    const abas = [['territorios', 'Territórios'], ['funcoes', 'Áreas funcionais'], ['cortes', 'Cortes']];
+    const abas = [['territorios', 'Territórios'], ['vasos', 'Vasos'], ['funcoes', 'Funções'], ['cortes', 'Cortes']];
     app.innerHTML = `
       <div class="seg">${abas.map((t) => `<a href="#/mapa/${t[0]}" class="${camada === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div>
       <div class="card">
         ${vistas}${nota}
-        <div class="opcoes" style="margin-top:8px">${itens.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${esc(camada === 'territorios' ? x.k : ((t) => t.charAt(0).toUpperCase() + t.slice(1))(x.n.split(' (')[0].split(' — ').slice(-1)[0]))}</button>`).join('')}</div>
+        <div class="opcoes" style="margin-top:8px">${itens.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${esc(camada === 'territorios' ? x.k : camada === 'vasos' ? ({ aci: 'ACI', m1: 'M1', lenticulo: 'Lenticuloestriadas', m2: 'M2', m3: 'M3', m4: 'M4', aca: 'ACA' }[x.k] || x.k) : ((t) => t.charAt(0).toUpperCase() + t.slice(1))(x.n.split(' (')[0].split(' — ').slice(-1)[0]))}</button>`).join('')}</div>
       </div>
       <div id="infoTerr">${a ? `
         <div class="card" style="border:2px solid ${a.c}">
           <div class="secao-tit" style="color:${a.c}">${esc(a.n)}</div>
           <ul class="simples">${a.s.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           <div class="dica" style="margin-top:10px">💡 ${esc(a.dica)}</div>
-          ${camada === 'territorios' ? '<div class="btns"><a class="btn sec" href="#/p/avci">Protocolo AVC isquêmico</a></div>' : ''}
+          ${['territorios', 'vasos'].includes(camada) ? '<div class="btns"><a class="btn sec" href="#/p/avci">Protocolo AVC isquêmico</a></div>' : ''}
         </div>` : '<div class="card"><p class="resumo" style="margin:0">Toque em uma área colorida (ou nos botões) para ver a estrutura, a artéria e a síndrome clínica.</p></div>'}
       </div>
       ${camada === 'territorios' ? `<div class="card"><div class="secao-tit">Outras síndromes</div>

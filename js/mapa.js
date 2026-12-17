@@ -70,7 +70,7 @@ window.SINDROMES_EXTRAS = [
     'Desvio do olhar: no AVC hemisférico olha PARA a lesão; na lesão pontina olha para o lado OPOSTO; na crise epiléptica olha para o lado oposto ao foco.'
   ]}
 ];
-window.MAPA_FONTES = ['Caplan LR. Caplan\'s Stroke: A Clinical Approach, 6ª ed.', 'Ropper AH et al. Adams and Victor\'s Principles of Neurology, 12ª ed.', 'Blumenfeld H. Neuroanatomy through Clinical Cases, 3ª ed.'];
+window.MAPA_FONTES = ['AHA/ASA 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (Prabhakaran et al., Stroke 2026)', 'ESCAPE-MeVO (Goyal et al., NEJM 2025) e DISTAL (Psychogios et al., NEJM 2025)','Caplan LR. Caplan\'s Stroke: A Clinical Approach, 6ª ed.', 'Ropper AH et al. Adams and Victor\'s Principles of Neurology, 12ª ed.', 'Blumenfeld H. Neuroanatomy through Clinical Cases, 3ª ed.'];
 
 // ---------- camadas extras: áreas funcionais e cortes ----------
 window.MAPA_PATHS2 = {"fun": {"prefrontal": "M100 400 L120 300 L200 220 L300 165 L425 138 L405 290 L398 330 L330 340 L330 410 L250 440 L180 470 L110 470 Z", "motor": "M425 138 L488 128 L470 280 L455 425 L395 450 L405 290 Z", "sensitivo": "M488 128 L555 128 L535 280 L520 425 L455 425 L470 280 Z", "fef": "M330 220 L400 200 L405 290 L398 330 L330 340 L320 280 Z", "broca": "M250 440 L330 410 L390 450 L370 500 L330 520 L260 500 Z", "parietal": "M555 330 L640 300 L740 300 L800 360 L790 420 L700 415 L600 425 L540 430 Z", "wernicke": "M565 462 L700 440 L772 448 L764 500 L662 520 L575 522 Z", "visual": "M880 330 L930 420 L955 520 L935 625 L880 630 L860 520 L850 420 Z", "cerebelo": "M590 650 L700 630 L870 640 L886 700 L850 790 L760 810 L640 790 L590 740 Z", "tronco": "M500 700 L590 660 L590 740 L640 790 L700 815 L695 890 L640 905 L600 842 L560 790 L512 752 Z"}, "ax": {"caudado": "M560 320 L605 310 L615 360 L600 420 L570 455 L548 440 L555 380 Z M464 320 L419 310 L409 360 L424 420 L454 455 L476 440 L469 380 Z", "lentiforme": "M625 375 L665 370 L690 420 L692 500 L675 555 L640 560 L612 520 L602 455 Z M399 375 L359 370 L334 420 L332 500 L349 555 L384 560 L412 520 L422 455 Z", "insula": "M705 380 L745 370 L770 450 L770 560 L745 610 L710 600 L700 480 Z M319 380 L279 370 L254 450 L254 560 L279 610 L314 600 L324 480 Z", "talamo": "M530 468 L565 465 L598 492 L615 560 L605 605 L560 615 L522 600 L518 530 Z M494 468 L459 465 L426 492 L409 560 L419 605 L464 615 L502 600 L506 530 Z", "braco_ant": "M608 330 L626 378 L600 450 L578 458 L596 410 Z M416 330 L398 378 L424 450 L446 458 L428 410 Z", "joelho": "M578 458 L600 450 L604 478 L572 482 Z M446 458 L424 450 L420 478 L452 482 Z", "braco_post": "M600 450 L604 478 L616 530 L642 566 L628 592 L604 566 L592 500 Z M424 450 L420 478 L408 530 L382 566 L396 592 L420 566 L432 500 Z"}, "tr": {"parinaud": "M380 80 L500 80 L520 120 L470 140 L400 140 L360 120 Z", "weber": "M470 282 L520 265 L570 215 L600 225 L625 245 L600 320 L540 355 L490 340 L465 300 Z", "benedikt": "M450 205 L480 195 L508 215 L510 250 L480 262 L452 248 Z", "ponte_base": "M434 605 L520 605 L545 700 L500 742 L434 752 Z", "ponte_teg": "M434 512 L470 520 L520 520 L540 570 L510 602 L434 602 Z", "ponte_lat": "M545 520 L600 512 L660 560 L660 630 L600 640 L548 605 Z", "bulbo_med": "M434 905 L470 900 L480 960 L500 1020 L490 1075 L440 1080 L434 1060 Z", "bulbo_lat": "M500 880 L560 852 L592 880 L594 955 L565 982 L520 950 Z"}};
@@ -219,4 +219,51 @@ window.MAPA_CORTES = [
     'Ipsilateral: XII — a língua desvia PARA o lado da lesão.',
     'Contralateral: hemiparesia poupando a face (pirâmide) e perda de propriocepção e vibração (lemnisco medial).'
   ], dica: 'Língua desvia para um lado e o corpo fraco é o outro = bulbo medial.' }
+];
+
+// ---------- camada Vasos (segmentos arteriais) ----------
+window.MAPA_PATHS3 = { acm: {"lenticulo": "M330 640 L505 640 L512 790 L330 805 Z", "aci": "M255 850 L300 835 L332 862 L378 1082 L330 1088 L262 922 Z", "aca": "M232 758 L272 752 L302 818 L286 836 L250 802 Z", "m1": "M296 812 L420 792 L560 768 L578 802 L432 832 L312 852 Z", "m2": "M538 556 L600 536 L642 618 L604 782 L562 802 L534 702 Z", "m3": "M600 420 L682 398 L704 480 L654 560 L646 640 L604 622 L602 540 Z", "m4": "M640 236 L702 266 L762 400 L805 560 L805 770 L762 805 L702 795 L705 700 L744 600 L724 480 L692 400 L662 318 Z"} };
+
+window.MAPA_VASOS = [
+  { k: 'aci', v: 'acm', n: 'Carótida interna (ACI) intracraniana', c: '#16a34a', s: [
+    'Termina dividindo-se em cerebral média (ACM) e cerebral anterior (ACA) — oclusão do "T carotídeo" pega os dois territórios.',
+    'Clínica: hemiplegia, afasia (dominante) ou negligência, desvio do olhar, hemianopsia; muitas vezes rebaixamento de consciência.',
+    'Grande vaso → trombectomia RECOMENDADA (0–6 h: NIHSS ≥ 6, Rankin prévio 0–1, ASPECTS ≥ 3; 6–24 h com seleção por imagem). Trombólise antes, se elegível, sem atrasar a transferência.',
+    'Lembre da oclusão em tandem (cervical + intracraniana) e da dissecção carotídea no jovem (dor cervical + Horner).'
+  ], dica: 'Desvio do olhar + hemiplegia + afasia ou negligência = pense em ACI/M1 e peça angioTC na mesma ida à tomografia.' },
+  { k: 'm1', v: 'acm', n: 'M1 — segmento horizontal da ACM', c: '#7c3aed', s: [
+    'Da origem da ACM até a bifurcação, correndo horizontalmente na base do cérebro.',
+    'Dá as artérias lenticuloestriadas (núcleos da base e cápsula interna): por isso a oclusão de M1 proximal soma déficit profundo + cortical.',
+    'Clínica: hemiplegia de face, braço e perna (proporcionada), hemi-hipoestesia, hemianopsia, desvio do olhar para o lado da lesão, afasia global (dominante) ou negligência (não dominante).',
+    'TC sem contraste: pode mostrar o sinal da ACM hiperdensa (trombo).',
+    'Grande vaso → trombectomia RECOMENDADA, inclusive em núcleo grande: ASPECTS 3–5 até 24 h se < 80 anos e sem efeito de massa; ASPECTS 0–2 até 6 h é razoável em casos selecionados.'
+  ], dica: 'Na angioTC, M1 é o "tronco" horizontal antes de a ACM se dividir. Ocluído aqui = trombectomia.' },
+  { k: 'lenticulo', v: 'acm', n: 'Artérias lenticuloestriadas (perfurantes)', c: '#2563eb', s: [
+    'Ramos finos que saem de M1 e sobem para putâmen, globo pálido, caudado e cápsula interna.',
+    'Oclusão isolada (doença de pequenos vasos — HAS, DM): AVC lacunar, como o motor puro da cápsula interna.',
+    'Ruptura: local mais comum de hemorragia hipertensiva (putâmen).',
+    'Não são alvo de trombectomia. Lacuna com déficit incapacitante pode receber trombólise na janela.'
+  ], dica: 'Infarto profundo pequeno + hemiparesia proporcionada sem sinais corticais = perfurante, não grande vaso.' },
+  { k: 'm2', v: 'acm', n: 'M2 — divisões sobre a ínsula', c: '#0d9488', s: [
+    'Após a bifurcação, a ACM corre sobre a ínsula em duas (às vezes três) divisões.',
+    'Divisão superior: fraqueza de face e braço, afasia de expressão (Broca) no dominante.',
+    'Divisão inferior: afasia de compreensão (Wernicke) ou confusão, hemianopsia/quadrantanopsia, muitas vezes SEM fraqueza.',
+    'M2 dominante (a divisão que irriga a maior parte do território): trombectomia razoável até 6 h se Rankin 0–1, NIHSS ≥ 6 e ASPECTS ≥ 6 (benefício incerto).',
+    'M2 não dominante ou codominante: trombectomia NÃO recomendada — trombólise se elegível.'
+  ], dica: 'M2 é a zona de decisão: discuta o caso com a neurorradiologia intervencionista.' },
+  { k: 'm3', v: 'acm', n: 'M3 — segmento opercular', c: '#d97706', s: [
+    'Ramos que contornam o opérculo para sair da fissura de Sylvius.',
+    'Oclusão: síndromes corticais mais restritas — afasia isolada, fraqueza só da mão, negligência.',
+    'Vaso médio/distal: trombectomia NÃO recomendada (ESCAPE-MeVO, DISTAL). Trombólise se o déficit for incapacitante (afasia isolada conta!).'
+  ], dica: 'Déficit cortical pequeno e isolado + oclusão distal = trombólise, não trombectomia.' },
+  { k: 'm4', v: 'acm', n: 'M4 — ramos corticais', c: '#0891b2', s: [
+    'Ramos terminais na superfície do córtex.',
+    'Oclusão: infartos corticais pequenos; múltiplos e em territórios diferentes sugerem fonte embólica (FA, endocardite, forame oval).',
+    'Sem trombectomia. Trombólise se déficit incapacitante. Investigar a fonte embólica.'
+  ], dica: 'Vários infartos corticais pequenos em territórios diferentes = procure a fonte cardíaca.' },
+  { k: 'aca', v: 'acm', n: 'ACA — cerebral anterior (A1/A2)', c: '#ea580c', s: [
+    'A1: da carótida até a comunicante anterior; A2: depois dela, subindo pela face medial do hemisfério.',
+    'Oclusão de A1 costuma ser compensada pela comunicante anterior; A2 dá a síndrome clássica: perna > braço, abulia, incontinência.',
+    'Vaso médio/distal: trombectomia NÃO recomendada pela diretriz de 2026 — trombólise se elegível.'
+  ], dica: 'Perna fraca e face poupada = ACA (A2).' }
 ];
