@@ -68,3 +68,152 @@ window.SINDROMES_EXTRAS = [
   ]}
 ];
 window.MAPA_FONTES = ['Caplan LR. Caplan\'s Stroke: A Clinical Approach, 6ª ed.', 'Ropper AH et al. Adams and Victor\'s Principles of Neurology, 12ª ed.', 'Blumenfeld H. Neuroanatomy through Clinical Cases, 3ª ed.'];
+
+// ---------- camadas extras: áreas funcionais e cortes ----------
+window.MAPA_PATHS2 = {"fun": {"prefrontal": "M100 400 L120 300 L200 220 L300 165 L425 138 L405 290 L398 330 L330 340 L330 410 L250 440 L180 470 L110 470 Z", "motor": "M425 138 L488 128 L470 280 L455 425 L395 450 L405 290 Z", "sensitivo": "M488 128 L555 128 L535 280 L520 425 L455 425 L470 280 Z", "fef": "M330 220 L400 200 L405 290 L398 330 L330 340 L320 280 Z", "broca": "M250 440 L330 410 L390 450 L370 500 L330 520 L260 500 Z", "parietal": "M555 330 L640 300 L740 300 L800 360 L790 420 L700 415 L600 425 L540 430 Z", "wernicke": "M565 462 L700 440 L772 448 L764 500 L662 520 L575 522 Z", "visual": "M880 330 L930 420 L955 520 L935 625 L880 630 L860 520 L850 420 Z", "cerebelo": "M590 650 L700 630 L870 640 L886 700 L850 790 L760 810 L640 790 L590 740 Z", "tronco": "M500 700 L590 660 L590 740 L640 790 L700 815 L695 890 L640 905 L600 842 L560 790 L512 752 Z"}, "ax": {"caudado": "M560 320 L605 310 L615 360 L600 420 L570 455 L548 440 L555 380 Z M464 320 L419 310 L409 360 L424 420 L454 455 L476 440 L469 380 Z", "lentiforme": "M625 375 L665 370 L690 420 L692 500 L675 555 L640 560 L612 520 L602 455 Z M399 375 L359 370 L334 420 L332 500 L349 555 L384 560 L412 520 L422 455 Z", "insula": "M705 380 L745 370 L770 450 L770 560 L745 610 L710 600 L700 480 Z M319 380 L279 370 L254 450 L254 560 L279 610 L314 600 L324 480 Z", "talamo": "M530 468 L565 465 L598 492 L615 560 L605 605 L560 615 L522 600 L518 530 Z M494 468 L459 465 L426 492 L409 560 L419 605 L464 615 L502 600 L506 530 Z", "braco_ant": "M608 330 L626 378 L600 450 L578 458 L596 410 Z M416 330 L398 378 L424 450 L446 458 L428 410 Z", "joelho": "M578 458 L600 450 L604 478 L572 482 Z M446 458 L424 450 L420 478 L452 482 Z", "braco_post": "M600 450 L604 478 L616 530 L642 566 L628 592 L604 566 L592 500 Z M424 450 L420 478 L408 530 L382 566 L396 592 L420 566 L432 500 Z"}, "tr": {"parinaud": "M380 80 L500 80 L520 120 L470 140 L400 140 L360 120 Z", "weber": "M470 282 L520 265 L570 215 L600 225 L625 245 L600 320 L540 355 L490 340 L465 300 Z", "benedikt": "M450 205 L480 195 L508 215 L510 250 L480 262 L452 248 Z", "ponte_base": "M434 605 L520 605 L545 700 L500 742 L434 752 Z", "ponte_teg": "M434 512 L470 520 L520 520 L540 570 L510 602 L434 602 Z", "ponte_lat": "M545 520 L600 512 L660 560 L660 630 L600 640 L548 605 Z", "bulbo_med": "M434 905 L470 900 L480 960 L500 1020 L490 1075 L440 1080 L434 1060 Z", "bulbo_lat": "M500 880 L560 852 L592 880 L594 955 L565 982 L520 950 Z"}};
+
+window.MAPA_FUN = [
+  { k: 'motor', n: 'Córtex motor primário (giro pré-central)', c: '#16a34a', s: [
+    'Comanda o movimento voluntário do lado OPOSTO do corpo.',
+    'Homúnculo: face e mão na convexidade (território da ACM); perna na face medial (território da ACA).',
+    'Lesão: fraqueza contralateral, com o padrão denunciando a artéria — face e braço → ACM; perna → ACA.',
+    'Lesão irritativa: crise focal motora, às vezes com marcha jacksoniana (a contração "anda" pelo corpo).'
+  ], dica: 'Fraqueza só da mão, sem perda sensitiva, pode ser AVC cortical pequeno — não confundir com lesão de nervo periférico.' },
+  { k: 'sensitivo', n: 'Córtex sensitivo primário (giro pós-central)', c: '#ea580c', s: [
+    'Recebe a sensibilidade do lado oposto do corpo, com o mesmo homúnculo do córtex motor.',
+    'Lesão cortical: a sensibilidade "grosseira" (dor, temperatura) fica relativamente preservada, mas se perde a discriminação — estereognosia (reconhecer objeto na mão), grafestesia, discriminação de 2 pontos.',
+    'Extinção sensitiva: sente o toque de cada lado isolado, mas não percebe o lado afetado quando os dois são tocados juntos.'
+  ], dica: 'Sensibilidade primária normal mas não reconhece a moeda na mão = córtex parietal.' },
+  { k: 'fef', n: 'Campo ocular frontal', c: '#7c3aed', s: [
+    'Gera os movimentos sacádicos voluntários dos olhos para o lado OPOSTO.',
+    'AVC (lesão destrutiva): o lado sadio "empurra" e o olhar desvia PARA O LADO DA LESÃO — o paciente olha para a lesão e para longe da hemiparesia.',
+    'Crise epiléptica (lesão irritativa): o olhar desvia para o lado OPOSTO ao foco.'
+  ], dica: 'Desvio do olhar + hemiparesia do outro lado = lesão hemisférica grande (pense em oclusão de grande vaso).' },
+  { k: 'broca', n: 'Área de Broca (giro frontal inferior, hemisfério dominante)', c: '#0d9488', s: [
+    'Produção e planejamento motor da fala.',
+    'Lesão: afasia de expressão — fala não fluente, esforçada, "telegráfica"; compreensão relativamente preservada; repetição alterada; o paciente percebe o déficit e se frustra.',
+    'Costuma vir com hemiparesia braquiofacial direita (divisão superior da ACM esquerda).'
+  ], dica: 'Entende o que você diz, mas não consegue falar = Broca.' },
+  { k: 'wernicke', n: 'Área de Wernicke (giro temporal superior posterior, dominante)', c: '#dc2626', s: [
+    'Compreensão da linguagem falada e escrita.',
+    'Lesão: afasia de compreensão — fala fluente porém sem sentido (parafasias, neologismos), não compreende, não repete; frequentemente sem consciência do déficit.',
+    'Pode não ter fraqueza nenhuma (divisão inferior da ACM): muitas vezes é confundida com confusão mental, delirium ou quadro psiquiátrico.',
+    'Pode vir com quadrantanopsia superior contralateral (radiações ópticas de Meyer, no lobo temporal).'
+  ], dica: 'Idoso "confuso" de início súbito, falando muito e sem sentido = pense em Wernicke e acione o código AVC.' },
+  { k: 'parietal', n: 'Lobo parietal inferior (giros supramarginal e angular)', c: '#d97706', s: [
+    'Hemisfério dominante: síndrome de Gerstmann (agrafia, acalculia, agnosia digital, desorientação direita-esquerda); apraxia ideomotora.',
+    'Hemisfério não dominante (geralmente direito): negligência do hemiespaço esquerdo, anosognosia (nega o déficit), apraxia de vestir, alterações visuoespaciais.',
+    'Negligência grave piora muito o prognóstico de reabilitação.'
+  ], dica: 'Paciente ignora o lado esquerdo e nega estar doente = parietal direito.' },
+  { k: 'prefrontal', n: 'Córtex pré-frontal', c: '#2563eb', s: [
+    'Funções executivas: planejamento, julgamento, controle de impulsos, iniciativa, personalidade.',
+    'Lesão dorsolateral: apatia, lentificação, perseveração, dificuldade de planejamento.',
+    'Lesão orbitofrontal: desinibição, impulsividade, comportamento social inadequado.',
+    'Lesão medial (ACA): abulia, mutismo acinético, incontinência urinária; reflexos primitivos (preensão, sucção).'
+  ], dica: 'Mudança de comportamento sem déficit motor pode ser lesão frontal — não rotule logo como psiquiátrico.' },
+  { k: 'visual', n: 'Córtex visual (lobo occipital)', c: '#0891b2', s: [
+    'Recebe o hemicampo visual OPOSTO de cada olho.',
+    'Lesão: hemianopsia homônima contralateral, geralmente com preservação macular (território da ACP).',
+    'Bilateral: cegueira cortical, com pupilas reagindo normalmente; às vezes o paciente nega a cegueira (síndrome de Anton).'
+  ], dica: 'Pupilas normais com perda visual bilateral súbita = occipital bilateral (topo da basilar).' },
+  { k: 'cerebelo', n: 'Cerebelo', c: '#4f46e5', s: [
+    'Coordenação do MESMO lado do corpo.',
+    'Hemisfério: dismetria, disdiadococinesia e tremor de intenção ipsilaterais.',
+    'Vérmis: ataxia de tronco e de marcha (pode ser o único sinal — sempre teste a marcha!).',
+    'Também: nistagmo, disartria escandida, vertigem.',
+    'Infarto ou hematoma extenso: edema nas primeiras 72 h pode comprimir o tronco e causar hidrocefalia → neurocirurgia.'
+  ], dica: 'Vertigem + não consegue ficar de pé sem apoio = cerebelo até prova em contrário.' },
+  { k: 'tronco', n: 'Tronco encefálico', c: '#65a30d', s: [
+    'Núcleos dos nervos cranianos III a XII, todas as vias longas motoras e sensitivas, centros do olhar e o sistema ativador da consciência.',
+    'Lesão: síndromes CRUZADAS (nervo craniano de um lado, corpo do outro), alteração de consciência, diplopia, disfagia, disartria.',
+    'Veja a camada "Cortes" para cada síndrome no seu nível.'
+  ], dica: 'Face de um lado e corpo do outro = tronco.' }
+];
+
+window.MAPA_CORTES = [
+  // axial
+  { k: 'braco_post', v: 'ax', n: 'Cápsula interna — braço posterior', c: '#dc2626', s: [
+    'Por aqui passam, compactadas, as fibras motoras (corticoespinhais) de face, braço e perna, e as sensitivas.',
+    'Artérias: lenticuloestriadas (ACM) e coroidea anterior.',
+    'Lesão: hemiparesia PROPORCIONADA contralateral (face = braço = perna), sem afasia, negligência ou hemianopsia — AVC lacunar motor puro.',
+    'Lesão pequena, déficit grande.'
+  ], dica: 'Hemiparesia completa e proporcionada sem sinais corticais = cápsula interna (ou base da ponte).' },
+  { k: 'joelho', v: 'ax', n: 'Cápsula interna — joelho', c: '#d97706', s: [
+    'Fibras corticobulbares (face, língua, faringe).',
+    'Lesão: paresia facial central, disartria; pode causar a síndrome lacunar disartria–mão desajeitada.'
+  ], dica: 'Disartria + mão desajeitada isoladas = lacuna (joelho da cápsula ou ponte).' },
+  { k: 'braco_ant', v: 'ax', n: 'Cápsula interna — braço anterior', c: '#0891b2', s: [
+    'Fibras frontopontinas e talamocorticais.',
+    'Artérias: lenticuloestriadas mediais e recorrente de Heubner (ACA).',
+    'Lesão: pouca fraqueza; pode dar disartria, abulia ou ser silenciosa.'
+  ], dica: 'Lacuna "silenciosa" achada na TC também é marcador de doença de pequenos vasos — controlar fatores de risco.' },
+  { k: 'talamo', v: 'ax', n: 'Tálamo', c: '#7c3aed', s: [
+    'Estação de retransmissão sensitiva (e de vias motoras, de memória e de consciência).',
+    'Artérias: talamogeniculadas e talamoperfurantes (ACP e comunicante posterior).',
+    'Lacuna: AVC sensitivo puro — hemi-hipoestesia de face, braço e perna contralaterais.',
+    'Semanas depois: dor talâmica (Dejerine-Roussy), dor em queimação no lado afetado.',
+    'Infarto paramediano bilateral (artéria de Percheron): sonolência súbita, paralisia do olhar vertical, amnésia — TC inicial pode ser normal.',
+    'Local frequente de hemorragia hipertensiva.'
+  ], dica: 'Rebaixamento súbito sem déficit motor com olhar vertical alterado = pense em artéria de Percheron (peça RM).' },
+  { k: 'lentiforme', v: 'ax', n: 'Putâmen e globo pálido (núcleo lentiforme)', c: '#16a34a', s: [
+    'Artérias: lenticuloestriadas (ramos profundos da ACM).',
+    'Putâmen = local MAIS COMUM de hemorragia hipertensiva.',
+    'Hemorragia putaminal: hemiparesia e hemi-hipoestesia contralaterais, desvio do olhar para o lado da lesão; afasia ou negligência se extensa.',
+    'Lacunas aqui muitas vezes são silenciosas, ou dão motor puro se pegam a cápsula vizinha.'
+  ], dica: 'Hipertenso com déficit súbito + cefaleia + vômitos = suspeite de hemorragia putaminal.' },
+  { k: 'caudado', v: 'ax', n: 'Núcleo caudado (cabeça)', c: '#2563eb', s: [
+    'Artérias: lenticuloestriadas mediais e recorrente de Heubner.',
+    'Lesão: abulia, apatia, confusão, às vezes movimentos involuntários.',
+    'Hemorragia do caudado rompe facilmente no ventrículo: cefaleia, vômitos, rigidez de nuca — pode imitar HSA.'
+  ], dica: 'Sangue no ventrículo + hematoma do caudado = não é aneurisma necessariamente.' },
+  { k: 'insula', v: 'ax', n: 'Ínsula', c: '#ea580c', s: [
+    'Território da ACM (ramos M2).',
+    'Na TC precoce: o apagamento da "fita insular" é um dos primeiros sinais de isquemia da ACM.',
+    'Lesão: disartria, alteração de paladar, instabilidade autonômica e arritmias (lesão insular direita).'
+  ], dica: 'Procure o sinal da fita insular em toda TC de AVC agudo (entra no ASPECTS).' },
+  // tronco
+  { k: 'parinaud', v: 'tr', n: 'Mesencéfalo dorsal (teto) — Parinaud', c: '#2563eb', s: [
+    'Paralisia do olhar vertical para cima, retração palpebral, nistagmo de convergência-retração.',
+    'Pupilas que reagem melhor à acomodação do que à luz.',
+    'Causas: tumor de pineal, hidrocefalia, AVC talâmico ou mesencefálico dorsal.'
+  ], dica: 'Não olha para cima + hidrocefalia = Parinaud.' },
+  { k: 'benedikt', v: 'tr', n: 'Tegmento mesencefálico (núcleo rubro) — Claude / Benedikt', c: '#ea580c', s: [
+    'III nervo ipsilateral (ptose, midríase, olho para baixo e para fora).',
+    'Contralateral: ataxia e tremor (Claude) ± hemiparesia e movimentos involuntários (Benedikt).',
+    'Artéria: ramos paramedianos da ACP / topo da basilar.'
+  ], dica: 'III nervo + tremor/ataxia do outro lado = núcleo rubro.' },
+  { k: 'weber', v: 'tr', n: 'Base do mesencéfalo (pedúnculo) — Weber', c: '#16a34a', s: [
+    'III nervo ipsilateral + hemiparesia contralateral (face, braço e perna).',
+    'Artéria: ramos paramedianos da ACP / topo da basilar.',
+    'Diferencial importante: herniação uncal comprimindo III e pedúnculo.'
+  ], dica: 'Olho "para baixo e para fora" de um lado + hemiparesia do outro = Weber.' },
+  { k: 'ponte_teg', v: 'tr', n: 'Tegmento pontino — Foville / FLM', c: '#0d9488', s: [
+    'Núcleo do VI, centro do olhar horizontal (FRPP), VII e fascículo longitudinal medial (FLM).',
+    'Foville: paralisia do olhar conjugado PARA o lado da lesão + paralisia facial periférica ipsilateral + hemiparesia contralateral.',
+    'FLM: oftalmoplegia internuclear — o olho do lado da lesão não aduz e o outro tem nistagmo ao abduzir; convergência preservada. Jovem: pense em esclerose múltipla; idoso: AVC.',
+    'Lesão do FLM + FRPP do mesmo lado: síndrome do "um e meio".'
+  ], dica: 'Na ponte o olhar desvia para o lado OPOSTO da lesão (no hemisfério, para o mesmo lado).' },
+  { k: 'ponte_base', v: 'tr', n: 'Base da ponte paramediana — lacunas / Millard-Gubler', c: '#7c3aed', s: [
+    'Feixes corticoespinhais e fibras pontocerebelares; artérias: ramos paramedianos da basilar.',
+    'Lacunas: motor puro, hemiparesia atáxica, disartria–mão desajeitada.',
+    'Com os fascículos do VI e/ou VII: Millard-Gubler (VI/VII ipsilateral + hemiparesia contralateral).',
+    'Lesão bilateral (oclusão da basilar): síndrome do encarceramento — tetraplegia e anartria, consciência preservada, só move os olhos na vertical e pisca.'
+  ], dica: 'Paciente "em coma" que pisca ou olha para cima sob comando = locked-in. Sempre peça para olhar para cima!' },
+  { k: 'ponte_lat', v: 'tr', n: 'Ponte lateral / pedúnculo cerebelar médio — AICA', c: '#d97706', s: [
+    'Vertigem, náuseas, nistagmo, ataxia ipsilateral.',
+    'Surdez súbita e paralisia facial periférica ipsilaterais (diferente do Wallenberg).',
+    'Horner ipsilateral; hipoestesia da face ipsilateral e dor/temperatura do corpo contralateral.'
+  ], dica: 'Vertigem aguda + surdez súbita nova = AICA (HINTS+) — não é labirintite até prova em contrário.' },
+  { k: 'bulbo_lat', v: 'tr', n: 'Bulbo lateral — Wallenberg', c: '#0891b2', s: [
+    'Artérias: vertebral ou PICA (pense em dissecção da vertebral no jovem com cervicalgia).',
+    'Ipsilateral: ataxia, síndrome de Horner, perda de dor e temperatura na FACE.',
+    'Contralateral: perda de dor e temperatura no CORPO.',
+    'Vertigem, nistagmo, náuseas; disfagia, rouquidão e soluços (núcleo ambíguo — IX e X).',
+    'SEM fraqueza: não exclua AVC só porque a força está normal.'
+  ], dica: 'Disfagia importante: mantenha em jejum até avaliar deglutição (risco de aspiração).' },
+  { k: 'bulbo_med', v: 'tr', n: 'Bulbo medial — Dejerine', c: '#dc2626', s: [
+    'Artérias: ramos paramedianos da vertebral / espinhal anterior.',
+    'Ipsilateral: XII — a língua desvia PARA o lado da lesão.',
+    'Contralateral: hemiparesia poupando a face (pirâmide) e perda de propriocepção e vibração (lemnisco medial).'
+  ], dica: 'Língua desvia para um lado e o corpo fraco é o outro = bulbo medial.' }
+];

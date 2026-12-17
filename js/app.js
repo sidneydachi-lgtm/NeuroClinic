@@ -61,7 +61,7 @@
       const exato = alvo.some((a) => a === n);
       if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'e', item: e, peso: exato ? 0 : 2 });
     });
-    if (['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
+    if (n.length >= 3 && ['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar', 'broca', 'wernicke', 'capsula', 'talamo', 'putamen', 'ponte', 'bulbo', 'mesencefalo', 'foville', 'locked', 'parinaud', 'gerstmann', 'negligencia', 'cerebelo', 'corte'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
     return res.sort((a, b) => a.peso - b.peso);
   }
 
@@ -451,42 +451,62 @@
 
 
   // ---------- mapa do AVC ----------
-  function telaMapa(sel) {
+  function telaMapa(camada, sel) {
+    camada = ['territorios', 'funcoes', 'cortes'].includes(camada) ? camada : 'territorios';
     setTopo('Mapa do AVC', 'inicio', true);
-    const M = window.MAPA_AVC, PA = window.MAPA_PATHS;
-    const vista = (nome, rot) => `
+    const PA = window.MAPA_PATHS, P2 = window.MAPA_PATHS2;
+    const svg = (img, w, h, vb, rot, regs) => `
       <div class="mapa-vista">
-        <svg viewBox="50 95 930 830" role="img" aria-label="${rot}">
-          <image href="img/cerebro-${nome}.jpg" x="0" y="0" width="1024" height="1024"/>
-          ${M.filter((a) => PA[nome][a.k]).map((a) => `<path class="terr ${sel === a.k ? 'on' : ''}" data-k="${a.k}" d="${PA[nome][a.k]}" fill="${a.c}" stroke="${a.c}" fill-rule="evenodd"/>`).join('')}
+        <svg viewBox="${vb}" role="img" aria-label="${rot}">
+          <image href="img/${img}" x="0" y="0" width="${w}" height="${h}"/>
+          ${regs.map((r) => `<path class="terr ${sel === r.k ? 'on' : ''}" data-k="${r.k}" d="${r.d}" fill="${r.c}" stroke="${r.c}" fill-rule="evenodd"/>`).join('')}
         </svg>
         <div class="mapa-rot">${rot}</div>
       </div>`;
-    const a = M.find((x) => x.k === sel);
+    let itens, vistas, nota = '';
+    if (camada === 'territorios') {
+      itens = window.MAPA_AVC;
+      const regs = (n) => itens.filter((a) => PA[n][a.k]).map((a) => ({ k: a.k, c: a.c, d: PA[n][a.k] }));
+      vistas = svg('cerebro-lateral.jpg', 1024, 1024, '50 95 930 830', 'Vista lateral', regs('lateral')) + svg('cerebro-medial.jpg', 1024, 1024, '50 95 930 830', 'Vista medial', regs('medial'));
+    } else if (camada === 'funcoes') {
+      itens = window.MAPA_FUN;
+      vistas = svg('cerebro-lateral.jpg', 1024, 1024, '50 95 930 830', 'Vista lateral — hemisfério esquerdo (dominante)', itens.map((a) => ({ k: a.k, c: a.c, d: P2.fun[a.k] })));
+    } else {
+      itens = window.MAPA_CORTES;
+      const ax = itens.filter((a) => a.v === 'ax').map((a) => ({ k: a.k, c: a.c, d: P2.ax[a.k] }));
+      const tr = itens.filter((a) => a.v === 'tr').map((a) => ({ k: a.k, c: a.c, d: P2.tr[a.k] }));
+      vistas = svg('corte-axial.jpg', 1024, 1024, '130 240 764 460', 'Corte axial — núcleos da base (frente para cima)', ax) +
+        svg('corte-tronco.jpg', 864, 1152, '200 50 464 330', 'Mesencéfalo', tr.filter((r) => ['parinaud', 'benedikt', 'weber'].includes(r.k))) +
+        svg('corte-tronco.jpg', 864, 1152, '180 400 504 370', 'Ponte', tr.filter((r) => r.k.startsWith('ponte'))) +
+        svg('corte-tronco.jpg', 864, 1152, '240 800 384 300', 'Bulbo', tr.filter((r) => r.k.startsWith('bulbo')));
+      nota = '<p class="aviso" style="margin:6px 0 0">Tronco: frente do tronco voltada para baixo; a lesão está desenhada de um lado só.</p>';
+    }
+    const a = itens.find((x) => x.k === sel);
+    const abas = [['territorios', 'Territórios'], ['funcoes', 'Áreas funcionais'], ['cortes', 'Cortes']];
     app.innerHTML = `
+      <div class="seg">${abas.map((t) => `<a href="#/mapa/${t[0]}" class="${camada === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div>
       <div class="card">
-        ${vista('lateral', 'Vista lateral')}
-        ${vista('medial', 'Vista medial')}
-        <div class="opcoes" style="margin-top:8px">${M.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${x.k}</button>`).join('')}</div>
+        ${vistas}${nota}
+        <div class="opcoes" style="margin-top:8px">${itens.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${esc(camada === 'territorios' ? x.k : ((t) => t.charAt(0).toUpperCase() + t.slice(1))(x.n.split(' (')[0].split(' — ').slice(-1)[0]))}</button>`).join('')}</div>
       </div>
       <div id="infoTerr">${a ? `
         <div class="card" style="border:2px solid ${a.c}">
           <div class="secao-tit" style="color:${a.c}">${esc(a.n)}</div>
           <ul class="simples">${a.s.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>
           <div class="dica" style="margin-top:10px">💡 ${esc(a.dica)}</div>
-          <div class="btns"><a class="btn sec" href="#/p/avci">Protocolo AVC isquêmico</a></div>
-        </div>` : '<div class="card"><p class="resumo" style="margin:0">Toque em uma área colorida (ou nos botões) para ver a artéria e a síndrome clínica.</p></div>'}
+          ${camada === 'territorios' ? '<div class="btns"><a class="btn sec" href="#/p/avci">Protocolo AVC isquêmico</a></div>' : ''}
+        </div>` : '<div class="card"><p class="resumo" style="margin:0">Toque em uma área colorida (ou nos botões) para ver a estrutura, a artéria e a síndrome clínica.</p></div>'}
       </div>
-      <div class="card"><div class="secao-tit">Outras síndromes</div>
+      ${camada === 'territorios' ? `<div class="card"><div class="secao-tit">Outras síndromes</div>
         ${window.SINDROMES_EXTRAS.map((g) => `<details class="fig"><summary>${esc(g.t)}</summary><ul class="simples" style="margin-top:8px">${g.i.map((t) => `<li>${esc(t)}</li>`).join('')}</ul></details>`).join('')}
-      </div>
+      </div>` : ''}
       <div class="card fontes"><b>Fontes</b><ul class="simples">${window.MAPA_FONTES.map((f) => `<li>${esc(f)}</li>`).join('')}</ul>
-        <p style="margin:6px 0 0">Territórios aproximados: há variação anatômica entre pessoas.</p></div>`;
+        <p style="margin:6px 0 0">Áreas e territórios aproximados: há variação anatômica entre pessoas.</p></div>`;
     app.querySelectorAll('[data-k]').forEach((el) => el.addEventListener('click', () => {
-      const k = el.dataset.k;
-      history.replaceState(null, '', '#/mapa' + (k === sel ? '' : '/' + k));
-      const y = window.scrollY; telaMapa(k === sel ? '' : k); window.scrollTo(0, y);
-      if (k !== sel) { const info = document.getElementById('infoTerr'); if (info && info.getBoundingClientRect().top > window.innerHeight - 120) info.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      const k = el.dataset.k, novo = k === sel ? '' : k;
+      history.replaceState(null, '', '#/mapa/' + camada + (novo ? '/' + novo : ''));
+      const y = window.scrollY; telaMapa(camada, novo); window.scrollTo(0, y);
+      if (novo) { const info = document.getElementById('infoTerr'); if (info && info.getBoundingClientRect().top > window.innerHeight - 120) info.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     }));
   }
 
@@ -501,7 +521,10 @@
     if (partes[0] === 'escalas') return telaEscalas();
     if (partes[0] === 'e') return telaEscala(partes[1]);
     if (partes[0] === 'claude') return telaClaude(params);
-    if (partes[0] === 'mapa') return telaMapa(partes[1] || '');
+    if (partes[0] === 'mapa') {
+      if (['ACM', 'ACA', 'ACP', 'VB'].includes(partes[1])) return telaMapa('territorios', partes[1]);
+      return telaMapa(partes[1], partes[2] || '');
+    }
     return telaInicio();
   }
   window.addEventListener('hashchange', rota);
