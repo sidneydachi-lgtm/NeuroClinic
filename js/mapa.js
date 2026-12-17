@@ -8,14 +8,16 @@ window.MAPA_AVC = [
       'Hemiparesia e hemi-hipoestesia contralaterais de predomínio braquiofacial (face e braço > perna).',
       'Desvio do olhar conjugado PARA O LADO DA LESÃO (olha para a lesão).',
       'Hemianopsia homônima contralateral (radiações ópticas).',
-      'Hemisfério dominante (geralmente esquerdo): afasia. Divisão superior → afasia de expressão (Broca); divisão inferior → afasia de compreensão (Wernicke), muitas vezes sem déficit motor.',
+      'Hemisfério dominante (geralmente esquerdo): afasia. M2 superior → afasia de expressão (Broca) + fraqueza de face e braço; M2 inferior → afasia de compreensão (Wernicke) e hemianopsia, muitas vezes sem déficit motor.',
+      'Conduta muda com o segmento: M1 → trombectomia; M2 dominante → trombectomia razoável até 6 h; M2 não dominante, M3 e M4 → sem trombectomia (trombólise se elegível). Veja a tabela no protocolo de AVC isquêmico.',
       'Hemisfério não dominante: negligência do hemicorpo, anosognosia, apraxia de vestir.',
-      'Oclusão de M1 proximal (ramos lenticuloestriados → cápsula interna): hemiplegia proporcionada (perna também) — pensar em oclusão de grande vaso e trombectomia.'
+      'Oclusão de M1 (antes dos ramos lenticuloestriados → cápsula interna): hemiplegia proporcionada (perna também) + sinais corticais — oclusão de grande vaso, candidata a trombectomia.'
     ],
     dica: 'Braço e face piores que a perna + afasia ou negligência = ACM.' },
   { k: 'ACA', n: 'Artéria cerebral anterior (ACA)', c: '#16a34a',
     s: [
       'Hemiparesia e hipoestesia contralaterais de predomínio CRURAL (perna > braço; face poupada).',
+      'Oclusão de ACA (A1/A2) é vaso médio/distal: trombectomia NÃO recomendada pela diretriz de 2026 — trombólise se elegível.',
       'Abulia, apatia, lentificação; mutismo acinético se bilateral.',
       'Incontinência urinária, reflexo de preensão (grasping), apraxia da marcha.',
       'Oclusão bilateral (ex.: ACA ázigos): paraparesia — pode imitar lesão medular.'
@@ -24,6 +26,7 @@ window.MAPA_AVC = [
   { k: 'ACP', n: 'Artéria cerebral posterior (ACP)', c: '#ea580c',
     s: [
       'Hemianopsia homônima contralateral, geralmente com PRESERVAÇÃO MACULAR (lobo occipital/córtex calcarino).',
+      'Oclusão de ACP (P1/P2): trombectomia NÃO recomendada pela diretriz de 2026 — trombólise se elegível (hemianopsia é déficit incapacitante).',
       'Hemisfério dominante: alexia sem agrafia (lê mal, escreve bem); anomia para cores.',
       'Bilateral: cegueira cortical, às vezes com negação da cegueira (síndrome de Anton).',
       'Tálamo (ramos talamogeniculados/talamoperfurantes): hemi-hipoestesia contralateral; dor talâmica tardia (Dejerine-Roussy).',
@@ -35,7 +38,7 @@ window.MAPA_AVC = [
     s: [
       'Síndromes CRUZADAS: nervo craniano ipsilateral + déficit motor/sensitivo contralateral.',
       'Sintomas: vertigem, diplopia, disartria, disfagia, ataxia, nistagmo, soluços, rebaixamento de consciência.',
-      'Oclusão da basilar: tetraparesia, alteração de consciência, síndrome do encarceramento (locked-in: consciente, só move os olhos na vertical). Alta mortalidade — trombectomia.',
+      'Oclusão da basilar: tetraparesia, alteração de consciência, síndrome do encarceramento (locked-in: consciente, só move os olhos na vertical). Alta mortalidade — trombectomia recomendada até 24 h (benefício nos estudos com NIHSS ≥ 10).',
       'Topo da basilar: sonolência, alterações visuais e pupilares, déficit de memória.',
       'PICA / vertebral — Wallenberg (bulbo lateral): vertigem, ataxia, Horner e hipoestesia da FACE do mesmo lado; dor/temperatura do CORPO do lado oposto; disfagia e rouquidão. Sem fraqueza.',
       'AICA: semelhante + surdez e paralisia facial periférica ipsilaterais.',

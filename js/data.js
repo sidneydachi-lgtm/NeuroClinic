@@ -30,11 +30,16 @@ window.PROTOCOLOS = [
         'Indicada se déficit incapacitante e sem contraindicação. Alteplase OU tenecteplase (equivalentes na diretriz AHA/ASA 2026).',
         'PA deve estar < 185/110 antes de iniciar.',
         '4,5–9 h ou AVC ao despertar: considerar se mismatch DWI-FLAIR na RM ou mismatch na perfusão (centro com protocolo).',
+        'Oclusão de grande vaso sem acesso à trombectomia: a diretriz de 2026 permite estender a trombólise até 24 h com seleção por imagem de perfusão.',
+        'Déficit incapacitante (ex.: afasia isolada, hemianopsia, perda da mão dominante) indica trombólise mesmo com NIHSS baixo.',
         'Calculadora de dose abaixo.'
       ]},
-      { t: '4. Oclusão de grande vaso? (ACI, M1, M2 proximal, basilar)', tipo: 'decisao', itens: [
-        'SIM → trombectomia mecânica até 24 h (selecionar por imagem). Acionar centro de referência; não esperar resposta da trombólise.',
-        'NÃO → cuidados de unidade de AVC.'
+      { t: '4. Onde está a oclusão na angioTC? (tabela abaixo)', tipo: 'decisao', itens: [
+        'ACI intracraniana ou M1 → trombectomia (até 24 h, com seleção por imagem após 6 h). Acionar o centro de referência sem esperar a resposta da trombólise.',
+        'Basilar → trombectomia até 24 h (benefício nos estudos com NIHSS ≥ 10).',
+        'M2 proximal dominante → trombectomia razoável até 6 h em casos selecionados.',
+        'M2 não dominante, M3/M4, ACA ou ACP (vasos médios e distais) → trombectomia NÃO recomendada: trombólise IV se elegível + cuidados de unidade de AVC.',
+        'Sem oclusão visível → cuidados de unidade de AVC.'
       ]},
       { t: '5. Pressão arterial', tipo: 'acao', itens: [
         'Antes da trombólise: < 185/110. Após: < 180/105 nas primeiras 24 h.',
@@ -64,6 +69,18 @@ window.PROTOCOLOS = [
       'PA persistente > 185/110 apesar do tratamento',
       'Glicemia < 50 mg/dL (corrigir e reavaliar)'
     ],
+    tabela: {
+      titulo: 'Onde está o trombo? Segmento × trombectomia (AHA/ASA 2026)',
+      cards: true,
+      cab: ['Oclusão', 'O que é', 'Trombectomia'],
+      linhas: [
+        ['ACI intracraniana / M1', 'M1: da origem da ACM até a bifurcação (segmento horizontal; dá as lenticuloestriadas)', 'RECOMENDADA. 0–6 h: NIHSS ≥ 6, Rankin prévio 0–1, ASPECTS ≥ 3. 6–24 h: seleção por imagem; ASPECTS 3–5 se < 80 anos e sem efeito de massa. ASPECTS 0–2 até 6 h: razoável em casos selecionados.'],
+        ['Basilar', 'Tronco único formado pelas duas vertebrais', 'RECOMENDADA até 24 h (estudos com NIHSS ≥ 10).'],
+        ['M2 proximal dominante', 'Divisão principal da ACM sobre a ínsula (a que irriga a maior parte do território)', 'Razoável até 6 h se Rankin 0–1, NIHSS ≥ 6 e ASPECTS ≥ 6 (benefício incerto).'],
+        ['M2 não dominante ou codominante, M3, M4', 'M3: sobre o opérculo; M4: ramos corticais', 'NÃO recomendada (ESCAPE-MeVO e DISTAL, 2025: sem benefício e mais complicações).'],
+        ['ACA (A1/A2) e ACP (P1/P2)', 'A1/P1: antes das comunicantes; A2/P2: depois', 'NÃO recomendada (vasos médios e distais).']
+      ]
+    },
     exames: ['Glicemia capilar', 'TC de crânio sem contraste', 'AngioTC crânio e cervical', 'Hemograma, plaquetas', 'TP/INR, TTPa', 'Função renal, eletrólitos', 'Troponina, ECG', 'β-hCG se idade fértil'],
     meds: [
       { n: 'Alteplase', d: '0,9 mg/kg (máx. 90 mg): 10% em bolus em 1 min + restante em 60 min', o: 'Frasco 50 mg/50 mL (1 mg/mL).' },
@@ -74,7 +91,7 @@ window.PROTOCOLOS = [
       { n: 'Clopidogrel', d: '300–600 mg ataque, depois 75 mg/dia (DAPT por 21 dias)', o: 'AVC menor ou AIT de alto risco.' }
     ],
     alertas: ['Angioedema orolingual pós-alteplase (mais comum com IECA): suspender, anti-histamínico, corticoide, avaliar via aérea.'],
-    fontes: ['AHA/ASA 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (Prabhakaran et al., Stroke 2026)', 'PCDT AVC Isquêmico Agudo — Ministério da Saúde/Conitec 2022']
+    fontes: ['AHA/ASA 2026 Guideline for the Early Management of Patients With Acute Ischemic Stroke (Prabhakaran et al., Stroke 2026)', 'ESCAPE-MeVO (Goyal et al., NEJM 2025) e DISTAL (Psychogios et al., NEJM 2025): trombectomia em oclusões de vasos médios/distais', 'PCDT AVC Isquêmico Agudo — Ministério da Saúde/Conitec 2022']
   },
 
   {

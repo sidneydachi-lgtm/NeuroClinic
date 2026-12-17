@@ -134,7 +134,9 @@
       </details></div>`;
 
     if (p.tabela) html += `
-      <div class="card"><div class="secao-tit">${esc(p.tabela.titulo)}</div>${tabela(p.tabela.cab, p.tabela.linhas)}</div>`;
+      <div class="card"><div class="secao-tit">${esc(p.tabela.titulo)}</div>${p.tabela.cards
+        ? p.tabela.linhas.map((l) => `<div class="med"><b>${esc(l[0])}</b><small>${esc(l[1])}</small><span class="dose" style="display:block;margin-top:3px">${esc(l[2])}</span></div>`).join('')
+        : tabela(p.tabela.cab, p.tabela.linhas)}</div>`;
 
     if (p.exames && p.exames.length) html += `
       <div class="card"><div class="secao-tit">Exames a solicitar</div>
