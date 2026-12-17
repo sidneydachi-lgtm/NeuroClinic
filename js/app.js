@@ -61,7 +61,7 @@
       const exato = alvo.some((a) => a === n);
       if (exato || alvo.some((a) => a.includes(n))) res.push({ tipo: 'e', item: e, peso: exato ? 0 : 2 });
     });
-    if (n.length >= 3 && ['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar', 'broca', 'wernicke', 'capsula', 'talamo', 'putamen', 'ponte', 'bulbo', 'mesencefalo', 'foville', 'locked', 'parinaud', 'gerstmann', 'negligencia', 'cerebelo', 'corte', 'm1', 'm2', 'm3', 'm4', 'segmento', 'trombectomia', 'lenticulo', 'carotida', 'vaso'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
+    if (n.length >= 3 && ['mapa', 'territorio', 'territorios', 'acm', 'aca', 'acp', 'wallenberg', 'lacunar', 'sindrome', 'weber', 'topografia', 'localizar', 'broca', 'wernicke', 'capsula', 'talamo', 'putamen', 'ponte', 'bulbo', 'mesencefalo', 'foville', 'locked', 'parinaud', 'gerstmann', 'negligencia', 'cerebelo', 'corte', 'm1', 'm2', 'm3', 'm4', 'segmento', 'trombectomia', 'lenticulo', 'carotida', 'vaso', 'willis', 'poligono', 'basilar', 'vertebral', 'pica', 'aica', 'comunicante', 'aneurisma'].some((t) => t.startsWith(n) || n.startsWith(t))) res.push({ tipo: 'm', peso: 0 });
     return res.sort((a, b) => a.peso - b.peso);
   }
 
@@ -472,7 +472,10 @@
       vistas = svg('cerebro-lateral.jpg', 1024, 1024, '50 95 930 830', 'Vista lateral', regs('lateral')) + svg('cerebro-medial.jpg', 1024, 1024, '50 95 930 830', 'Vista medial', regs('medial'));
     } else if (camada === 'vasos') {
       itens = window.MAPA_VASOS;
-      vistas = svg('vaso-acm.jpg', 864, 1152, '190 200 640 900', 'Corte coronal — trajeto da ACM', itens.filter((a) => a.v === 'acm').map((a) => ({ k: a.k, c: a.c, d: window.MAPA_PATHS3.acm[a.k] })));
+      const P3 = window.MAPA_PATHS3;
+      const regs3 = (n) => itens.filter((a) => P3[n][a.k]).map((a) => ({ k: a.k, c: a.c, d: P3[n][a.k] }));
+      vistas = svg('vaso-willis.jpg', 864, 1152, '50 70 764 1010', 'Polígono de Willis — visto de baixo, frente para cima', regs3('willis')) +
+        svg('vaso-acm.jpg', 864, 1152, '190 200 640 900', 'Corte coronal — trajeto da ACM', regs3('acm'));
       nota = '<p class="aviso" style="margin:6px 0 0">A conduta segue a diretriz AHA/ASA 2026. Veja também a tabela no protocolo de AVC isquêmico.</p>';
     } else if (camada === 'funcoes') {
       itens = window.MAPA_FUN;
@@ -493,7 +496,7 @@
       <div class="seg">${abas.map((t) => `<a href="#/mapa/${t[0]}" class="${camada === t[0] ? 'on' : ''}">${t[1]}</a>`).join('')}</div>
       <div class="card">
         ${vistas}${nota}
-        <div class="opcoes" style="margin-top:8px">${itens.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${esc(camada === 'territorios' ? x.k : camada === 'vasos' ? ({ aci: 'ACI', m1: 'M1', lenticulo: 'Lenticuloestriadas', m2: 'M2', m3: 'M3', m4: 'M4', aca: 'ACA' }[x.k] || x.k) : ((t) => t.charAt(0).toUpperCase() + t.slice(1))(x.n.split(' (')[0].split(' — ').slice(-1)[0]))}</button>`).join('')}</div>
+        <div class="opcoes" style="margin-top:8px">${itens.map((x) => `<button class="op chip-terr ${sel === x.k ? 'sel' : ''}" data-k="${x.k}" style="${sel === x.k ? `background:${x.c};border-color:${x.c}` : `border-color:${x.c}`}">${esc(camada === 'territorios' ? x.k : camada === 'vasos' ? ({ aci: 'ACI', m1: 'M1', lenticulo: 'Lenticuloestriadas', m2: 'M2', m3: 'M3', m4: 'M4', aca: 'ACA', acom: 'Com. anterior', pcom: 'Com. posterior', acp: 'ACP', basilar: 'Basilar', sca: 'SCA', aica: 'AICA', vert: 'Vertebrais', pica: 'PICA', esp: 'Espinhal anterior' }[x.k] || x.k) : ((t) => t.charAt(0).toUpperCase() + t.slice(1))(x.n.split(' (')[0].split(' — ').slice(-1)[0]))}</button>`).join('')}</div>
       </div>
       <div id="infoTerr">${a ? `
         <div class="card" style="border:2px solid ${a.c}">

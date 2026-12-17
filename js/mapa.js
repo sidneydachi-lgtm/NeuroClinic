@@ -222,7 +222,7 @@ window.MAPA_CORTES = [
 ];
 
 // ---------- camada Vasos (segmentos arteriais) ----------
-window.MAPA_PATHS3 = { acm: {"lenticulo": "M330 640 L505 640 L512 790 L330 805 Z", "aci": "M255 850 L300 835 L332 862 L378 1082 L330 1088 L262 922 Z", "aca": "M232 758 L272 752 L302 818 L286 836 L250 802 Z", "m1": "M296 812 L420 792 L560 768 L578 802 L432 832 L312 852 Z", "m2": "M538 556 L600 536 L642 618 L604 782 L562 802 L534 702 Z", "m3": "M600 420 L682 398 L704 480 L654 560 L646 640 L604 622 L602 540 Z", "m4": "M640 236 L702 266 L762 400 L805 560 L805 770 L762 805 L702 795 L705 700 L744 600 L724 480 L692 400 L662 318 Z"} };
+window.MAPA_PATHS3 = {"acm": {"lenticulo": "M330 640 L505 640 L512 790 L330 805 Z", "aci": "M255 850 L300 835 L332 862 L378 1082 L330 1088 L262 922 Z", "aca": "M232 758 L272 752 L302 818 L286 836 L250 802 Z", "m1": "M296 812 L420 792 L560 768 L578 802 L432 832 L312 852 Z", "m2": "M538 556 L600 536 L642 618 L604 782 L562 802 L534 702 Z", "m3": "M600 420 L682 398 L704 480 L654 560 L646 640 L604 622 L602 540 Z", "m4": "M640 236 L702 266 L762 400 L805 560 L805 770 L762 805 L702 795 L705 700 L744 600 L724 480 L692 400 L662 318 Z"}, "willis": {"acom": "M395 268 L470 268 L470 306 L395 306 Z", "aca": "M383 88 L421 88 L421 268 L385 282 Z M481 88 L443 88 L443 268 L479 282 Z M300 372 L345 322 L398 282 L410 310 L362 346 L338 386 Z M564 372 L519 322 L466 282 L454 310 L502 346 L526 386 Z", "aci": "M328 362 L372 362 L372 408 L328 408 Z M536 362 L492 362 L492 408 L536 408 Z", "m1": "M60 352 L298 362 L326 378 L326 432 L288 432 L60 398 Z M804 352 L566 362 L538 378 L538 432 L576 432 L804 398 Z", "pcom": "M308 424 L342 418 L366 516 L336 530 Z M556 424 L522 418 L498 516 L528 530 Z", "acp": "M200 558 L350 512 L420 538 L430 572 L356 562 L205 606 Z M664 558 L514 512 L444 538 L434 572 L508 562 L659 606 Z", "sca": "M262 612 L330 576 L404 572 L404 602 L332 608 L272 638 Z M602 612 L534 576 L460 572 L460 602 L532 608 L592 638 Z", "basilar": "M400 572 L462 572 L464 812 L398 812 Z", "aica": "M280 792 L398 745 L402 778 L320 824 Z M584 792 L466 745 L462 778 L544 824 Z", "vert": "M398 816 L432 836 L352 1066 L300 1066 Z M466 816 L432 836 L512 1066 L564 1066 Z", "pica": "M238 1000 L320 950 L342 978 L262 1034 Z M626 1000 L544 950 L522 978 L602 1034 Z", "esp": "M412 872 L452 872 L452 1030 L412 1030 Z"}};
 
 window.MAPA_VASOS = [
   { k: 'aci', v: 'acm', n: 'Carótida interna (ACI) intracraniana', c: '#16a34a', s: [
@@ -267,3 +267,55 @@ window.MAPA_VASOS = [
     'Vaso médio/distal: trombectomia NÃO recomendada pela diretriz de 2026 — trombólise se elegível.'
   ], dica: 'Perna fraca e face poupada = ACA (A2).' }
 ];
+
+window.MAPA_VASOS.push(
+  { k: 'acom', n: 'Comunicante anterior', c: '#2563eb', s: [
+    'Une as duas cerebrais anteriores.',
+    'Local MAIS comum de aneurisma cerebral → HSA.',
+    'Permite circulação colateral: por isso uma oclusão de A1 pode passar sem sintomas.'
+  ], dica: 'Cefaleia em trovoada: o aneurisma mais provável está aqui.' },
+  { k: 'pcom', n: 'Comunicante posterior', c: '#0891b2', s: [
+    'Liga a carótida interna ao sistema posterior (cerebral posterior).',
+    'Aneurisma da comunicante posterior comprime o III nervo: ptose + midríase + olho para baixo e para fora, com cefaleia. É EMERGÊNCIA (risco de ruptura): peça angioTC.',
+    'Variante "ACP fetal": a cerebral posterior nasce da carótida — uma oclusão carotídea pode então infartar também o lobo occipital.'
+  ], dica: 'III nervo com pupila dilatada = compressão (aneurisma) até prova em contrário; com pupila poupada, pense em causa microvascular (diabetes).' },
+  { k: 'acp', n: 'ACP — cerebral posterior (P1/P2)', c: '#ea580c', s: [
+    'P1: do topo da basilar até a comunicante posterior; dá as talamoperfurantes (inclusive a artéria de Percheron) e ramos para o mesencéfalo.',
+    'P2: depois da comunicante, contornando o mesencéfalo até o lobo occipital e o temporal medial.',
+    'Clínica: hemianopsia homônima com preservação macular, alexia sem agrafia, déficit de memória, síndromes talâmicas; P1 pode dar Weber.',
+    'Vaso médio/distal: trombectomia NÃO recomendada pela diretriz de 2026 — trombólise se elegível (hemianopsia é incapacitante).'
+  ], dica: 'Hemianopsia súbita isolada também é AVC: aciona o código.' },
+  { k: 'basilar', n: 'Artéria basilar', c: '#dc2626', s: [
+    'Formada pela união das duas vertebrais; dá os ramos pontinos, a AICA e a cerebelar superior, e termina se dividindo nas cerebrais posteriores.',
+    'Oclusão: vertigem, diplopia, disartria, tetraparesia, rebaixamento; pode começar com sintomas flutuantes ou "em escada".',
+    'Topo da basilar: sonolência, alterações visuais e pupilares, amnésia.',
+    'Bilateral na ponte: síndrome do encarceramento (locked-in).',
+    'Trombectomia RECOMENDADA até 24 h (diretriz de 2026; benefício demonstrado com NIHSS ≥ 10).'
+  ], dica: 'Rebaixamento súbito sem causa clara + sinais de tronco = angioTC já, pensando na basilar.' },
+  { k: 'sca', n: 'Cerebelar superior (SCA)', c: '#0d9488', s: [
+    'Último ramo da basilar antes das cerebrais posteriores; irriga a face superior do cerebelo e parte do mesencéfalo dorsolateral.',
+    'Oclusão: ataxia de membros ipsilateral, disartria, marcha atáxica; vertigem é menos proeminente que na PICA.',
+    'Frequentemente acompanha a oclusão do topo da basilar.'
+  ], dica: 'Ataxia do braço de um lado + disartria = pense em SCA.' },
+  { k: 'aica', n: 'Cerebelar anteroinferior (AICA)', c: '#7c3aed', s: [
+    'Ramo da basilar para a ponte lateral, o pedúnculo cerebelar médio e o ouvido interno (artéria labiríntica).',
+    'Oclusão: vertigem, surdez súbita e paralisia facial periférica ipsilaterais, ataxia, Horner.',
+    'Infarto cerebelar extenso pode inchar nas primeiras 72 h → vigiar hidrocefalia.'
+  ], dica: 'Vertigem + surdez súbita = AICA até prova em contrário (HINTS+).' },
+  { k: 'vert', n: 'Artérias vertebrais', c: '#65a30d', s: [
+    'Sobem pelo pescoço e se unem para formar a basilar; dão a PICA e a espinhal anterior.',
+    'Dissecção: cervicalgia ou dor occipital + sintomas posteriores (ex.: Wallenberg), muitas vezes no jovem após trauma ou manipulação cervical.',
+    'Oclusão de vertebral dominante ou das duas se comporta como a da basilar — discutir com a neurorradiologia intervencionista.'
+  ], dica: 'Jovem com dor na nuca + vertigem ou ataxia = pense em dissecção vertebral.' },
+  { k: 'pica', n: 'Cerebelar posteroinferior (PICA)', c: '#92400e', s: [
+    'Ramo da vertebral para o bulbo lateral e a face inferior do cerebelo.',
+    'Oclusão: síndrome de Wallenberg (ver aba Cortes) e/ou infarto cerebelar inferior.',
+    'Infarto cerebelar isolado pode se apresentar só como vertigem — parece neurite vestibular: use o HINTS.'
+  ], dica: 'Vertigem que impede o paciente de sentar ou andar = cerebelo até prova em contrário.' },
+  { k: 'esp', n: 'Espinhal anterior', c: '#0f766e', s: [
+    'Nasce das vertebrais e desce pela face anterior do bulbo e da medula.',
+    'No bulbo: síndrome bulbar medial (Dejerine).',
+    'Na medula: paraparesia ou tetraparesia súbita, perda de dor e temperatura abaixo do nível, retenção urinária, com propriocepção e vibração PRESERVADAS (cordões posteriores poupados).',
+    'Causas: cirurgia de aorta, dissecção, hipotensão grave.'
+  ], dica: 'Paraplegia súbita com vibração preservada = infarto medular anterior.' }
+);
