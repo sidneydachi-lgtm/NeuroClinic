@@ -120,7 +120,7 @@
 
     let html = `
       <div class="card"><p class="resumo" style="margin:0">${esc(p.resumo)}</p></div>
-      ${p.id === 'avci' ? '<a class="item" href="#/mapa" style="margin-bottom:12px"><b>🧠 Mapa do AVC</b><small>Territórios arteriais e síndromes — onde está a lesão?</small></a>' : ''}
+      ${p.id === 'avci' ? '<div class="lista" style="margin-bottom:12px"><a class="item" href="#/mapa"><b>🧠 Mapa do AVC</b><small>Territórios, vasos e síndromes — onde está a lesão?</small></a><a class="item" href="#/e/bamford"><b>📊 Bamford (OCSP)</b><small>Classificação clínica na admissão: TACS, PACS, LACS, POCS</small></a><a class="item" href="#/e/toast"><b>📊 TOAST</b><small>Classificação da causa e prevenção secundária</small></a></div>' : ''}
       ${p.calc ? '<div class="card" id="calc"></div>' : ''}
       <div class="card"><div class="secao-tit">Fluxograma</div>${fluxo}</div>`;
 
@@ -315,6 +315,9 @@
       return;
     }
 
+    if (e.tipo === 'bamford') return telaBamford(e);
+    if (e.tipo === 'toast') return telaToast(e);
+
     if (e.tipo === 'cam') {
       app.innerHTML = `
         <div class="card"><div class="secao-tit">${esc(e.nome)}</div>
@@ -377,6 +380,72 @@
     }));
     document.getElementById('copiarEsc').addEventListener('click', async () => { if (await copiar(calc())) toast('Resultado copiado'); });
     f();
+  }
+
+
+  // ---------- Bamford e TOAST ----------
+  function cardRes(r, extra = '') {
+    return `<div class="card" style="border:2px solid ${r.c}"><div class="secao-tit" style="color:${r.c}">${esc(r.n)}</div>
+      <ul class="simples">${r.s.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>${extra}</div>`;
+  }
+
+  function telaBamford(e) {
+    const marc = {};
+    app.innerHTML = `
+      <div class="card"><div class="secao-tit">${esc(e.nome)}</div>
+        <p class="resumo" style="margin:0 0 6px">Classificação só clínica, feita à beira do leito na admissão. Marque o que o paciente tem:</p>
+        ${window.BAMFORD_ITENS.map((it) => `<label class="check"><input type="checkbox" data-b="${it.k}"> <span>${esc(it.t)}</span></label>`).join('')}
+        <p class="aviso">Paciente sonolento ou que não colabora: considere a disfunção cortical e a hemianopsia como presentes.</p>
+      </div>
+      <div id="resB"></div>
+      <div class="card fontes">Fonte: ${esc(e.fonte)}. A classificação vale tanto para infarto quanto para hemorragia — a imagem é que separa.</div>`;
+    const calc = () => {
+      const m = marc;
+      let r = null;
+      if (m.tronco) r = 'POCS';
+      else if (m.motor && m.hemian && m.cortical) r = 'TACS';
+      else if (m.hemian && !m.motor && !m.restrito && !m.cortical) r = 'POCS';
+      else if (m.cortical || (m.motor && m.hemian) || m.restrito) r = 'PACS';
+      else if (m.motor || m.ataxica) r = 'LACS';
+      const box = document.getElementById('resB');
+      if (!r) { box.innerHTML = '<div class="card"><p class="resumo" style="margin:0">Marque os achados para ver a classificação.</p></div>'; return; }
+      const R = window.BAMFORD_RES[r];
+      box.innerHTML = cardRes(R, `<div class="btns"><a class="btn sec" href="${R.mapa}">🧠 Ver o vaso no Mapa do AVC</a><button class="btn sec" id="copB">📋 Copiar</button></div>`);
+      document.getElementById('copB').addEventListener('click', async () => { if (await copiar('Classificação de Bamford (OCSP): ' + R.n)) toast('Copiado'); });
+    };
+    app.querySelectorAll('[data-b]').forEach((x) => x.addEventListener('change', () => { marc[x.dataset.b] = x.checked; calc(); }));
+    calc();
+  }
+
+  function telaToast(e) {
+    const marc = {};
+    app.innerHTML = `
+      <div class="card"><div class="secao-tit">${esc(e.nome)}</div>
+        <p class="resumo" style="margin:0 0 6px">Classificação pela causa, depois da investigação. Marque o que os exames mostraram:</p>
+        ${window.TOAST_PERGUNTAS.map((q) => `<label class="check"><input type="checkbox" data-t="${q.k}"> <span><b>${esc(q.t)}</b><br><small style="color:var(--sub)">${esc(q.d)}</small></span></label>`).join('')}
+      </div>
+      <div id="resT"></div>
+      <div class="card fontes">Fonte: ${esc(e.fonte)}</div>`;
+    const calc = () => {
+      const m = marc;
+      const cardio = m.cardio_alto || m.cardio_medio;
+      const causas = [cardio && 'cardio', m.grande && 'grande', m.pequeno && 'pequeno', m.outra && 'outra'].filter(Boolean);
+      const box = document.getElementById('resT');
+      let k, nota = '';
+      if (causas.length === 1) {
+        k = causas[0];
+        if (k === 'cardio' && !m.cardio_alto) nota = 'Só fonte de MÉDIO risco: cardioembolismo POSSÍVEL.';
+        if (!m.completa) nota += (nota ? ' ' : '') + 'Investigação ainda incompleta: classificação provisória.';
+      } else {
+        k = 'indet';
+        nota = causas.length > 1 ? 'Duas ou mais causas possíveis.' : m.completa ? 'Investigação completa e negativa: criptogênico (ESUS se o padrão for embólico).' : 'Investigação incompleta — complete antes de concluir.';
+      }
+      const R = window.TOAST_RES[k];
+      box.innerHTML = cardRes(R, `${nota ? `<div class="dica" style="margin-top:10px">💡 ${esc(nota)}</div>` : ''}<div class="btns"><button class="btn sec" id="copT">📋 Copiar</button></div>`);
+      document.getElementById('copT').addEventListener('click', async () => { if (await copiar('Classificação TOAST: ' + R.n + (nota ? ' (' + nota + ')' : ''))) toast('Copiado'); });
+    };
+    app.querySelectorAll('[data-t]').forEach((x) => x.addEventListener('change', () => { marc[x.dataset.t] = x.checked; calc(); }));
+    calc();
   }
 
   // ---------- Perguntar ao Claude ----------

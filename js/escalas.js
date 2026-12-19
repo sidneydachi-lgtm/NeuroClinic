@@ -202,3 +202,88 @@ window.MEEM_FRASES = [
   'Nem cá, nem lá, nem acolá.',
   'Nem antes, nem durante, nem depois.'
 ];
+
+// ---------- Classificações de AVC isquêmico (lógica própria em app.js) ----------
+window.ESCALAS.push(
+  { id: 'bamford', nome: 'Bamford (Oxfordshire / OCSP) — classificação clínica do AVC', siglas: ['Bamford', 'OCSP', 'Oxfordshire', 'TACS', 'PACS', 'LACS', 'POCS', 'TACI', 'PACI', 'LACI', 'POCI'],
+    tipo: 'bamford', fonte: 'Bamford J et al. Classification and natural history of clinically identifiable subtypes of cerebral infarction. Lancet 1991;337:1521-6' },
+  { id: 'toast', nome: 'TOAST — classificação etiológica do AVC isquêmico', siglas: ['TOAST', 'etiologia do AVC', 'cardioembólico', 'lacunar', 'aterosclerose', 'ESUS', 'criptogênico'],
+    tipo: 'toast', fonte: 'Adams HP Jr et al. Classification of subtype of acute ischemic stroke (TOAST). Stroke 1993;24:35-41; condutas: AHA/ASA 2021 Guideline for the Prevention of Stroke (Kleindorfer et al.) e ELAN (Fischer et al., NEJM 2023)' }
+);
+
+window.BAMFORD_ITENS = [
+  { k: 'motor', t: 'Fraqueza e/ou perda sensitiva em pelo menos 2 de 3 áreas (face, braço, perna) do mesmo lado' },
+  { k: 'restrito', t: 'Fraqueza/perda sensitiva RESTRITA (só um membro, ou só face + mão)' },
+  { k: 'hemian', t: 'Hemianopsia homônima' },
+  { k: 'cortical', t: 'Disfunção cortical superior: afasia, negligência, alteração visuoespacial' },
+  { k: 'tronco', t: 'Sinal de fossa posterior: nervo craniano de um lado + déficit do outro (cruzado), déficit bilateral, alteração do olhar conjugado, ataxia cerebelar sem fraqueza do mesmo lado' },
+  { k: 'ataxica', t: 'Ataxia no MESMO lado da fraqueza (hemiparesia atáxica / disartria–mão desajeitada)' }
+];
+
+window.BAMFORD_RES = {
+  TACS: { n: 'TACS — síndrome da circulação anterior total', c: '#dc2626', s: [
+    'Os três: déficit motor/sensitivo (≥ 2 de face, braço, perna) + hemianopsia homônima + disfunção cortical superior.',
+    'Vaso provável: carótida interna ou M1 (infarto cortical + subcortical extenso).',
+    'Na coorte original: 17% dos infartos; chance de boa recuperação funcional desprezível e mortalidade alta.',
+    'Na fase aguda: pense em oclusão de grande vaso → angioTC e avaliar trombectomia.'
+  ], mapa: '#/mapa/vasos/m1' },
+  PACS: { n: 'PACS — síndrome da circulação anterior parcial', c: '#ea580c', s: [
+    'Dois dos três componentes da TACS, OU disfunção cortical isolada, OU déficit motor/sensitivo mais restrito que o lacunar (ex.: só a mão).',
+    'Vaso provável: ramo da ACM (M2/M3) ou ACA; infarto predominantemente cortical.',
+    'Na coorte original: 34% dos infartos; MAIOR risco de recorrência precoce — investigação etiológica rápida (fonte embólica, carótida).'
+  ], mapa: '#/mapa/vasos/m2' },
+  LACS: { n: 'LACS — síndrome lacunar', c: '#7c3aed', s: [
+    'Motor puro, sensitivo puro, sensitivo-motor ou hemiparesia atáxica, pegando ≥ 2 de 3 áreas (face, braço, perna), SEM afasia, negligência, hemianopsia ou sinais de tronco.',
+    'Vaso provável: artérias perfurantes (lenticuloestriadas, talamoperfurantes, paramedianas da ponte) — doença de pequenos vasos.',
+    'Na coorte original: 25% dos infartos.',
+    'Cuidado: parte das síndromes lacunares clínicas tem outra causa (embolia, estenose de grande artéria) — investigue mesmo assim.'
+  ], mapa: '#/mapa/vasos/lenticulo' },
+  POCS: { n: 'POCS — síndrome da circulação posterior', c: '#0891b2', s: [
+    'Qualquer um: déficit cruzado (nervo craniano de um lado + corpo do outro), déficit bilateral, alteração do olhar conjugado, síndrome cerebelar sem fraqueza ipsilateral, ou hemianopsia isolada / cegueira cortical.',
+    'Vaso provável: vertebrobasilar (vertebrais, basilar, PICA, AICA, SCA, ACP).',
+    'Na coorte original: 24% dos infartos; melhor chance de boa recuperação funcional, mas risco de recorrência mais tardia no 1º ano.',
+    'Basilar ocluída (rebaixamento + sinais de tronco) → trombectomia até 24 h.'
+  ], mapa: '#/mapa/vasos/basilar' }
+};
+
+window.TOAST_PERGUNTAS = [
+  { k: 'cardio_alto', t: 'Fonte cardioembólica de ALTO risco', d: 'FA (inclusive paroxística), estenose mitral com FA, prótese valvar mecânica, trombo em átrio ou ventrículo esquerdo, IAM < 4 semanas, cardiomiopatia dilatada, segmento acinético do VE, mixoma atrial, endocardite infecciosa, doença do nó sinusal.' },
+  { k: 'cardio_medio', t: 'Fonte cardioembólica de MÉDIO risco', d: 'Forame oval patente, aneurisma do septo atrial, prolapso mitral, calcificação do anel mitral, estenose mitral sem FA, prótese biológica, segmento hipocinético do VE, IAM entre 4 semanas e 6 meses, insuficiência cardíaca, endocardite não bacteriana.' },
+  { k: 'grande', t: 'Estenose ≥ 50% ou oclusão de artéria intra ou extracraniana que irriga o território do infarto', d: 'Doppler de carótidas/vertebrais, angioTC ou angioRM. Infarto cortical, cerebelar ou de tronco/subcortical > 1,5 cm.' },
+  { k: 'pequeno', t: 'Síndrome lacunar clássica com infarto subcortical ou de tronco < 1,5 cm (ou imagem normal)', d: 'Sem estenose ≥ 50% no território e sem fonte cardíaca. HAS e diabetes reforçam.' },
+  { k: 'outra', t: 'Outra causa determinada', d: 'Dissecção arterial, vasculite, trombofilia ou síndrome antifosfolípide, doença hematológica, drogas (cocaína), vasculopatias não ateroscleróticas, vasoconstrição reversível etc.' },
+  { k: 'completa', t: 'Investigação completa', d: 'Imagem do parênquima + avaliação dos vasos intra e extracranianos + ECG e monitorização do ritmo + ecocardiograma. Sem isso, a etiologia fica "indeterminada — investigação incompleta".' }
+];
+
+window.TOAST_RES = {
+  grande: { n: '1. Aterosclerose de grandes artérias', c: '#2563eb', s: [
+    'Antiagregante + atorvastatina 80 mg (alvo LDL < 70 mg/dL; associar ezetimiba e depois iPCSK9 se não atingir) + PA < 130/80.',
+    'Estenose carotídea sintomática 70–99%: endarterectomia (ou stent em casos selecionados), idealmente nas primeiras 2 semanas. 50–69%: considerar conforme idade, sexo e comorbidades.',
+    'Estenose intracraniana 70–99% sintomática: AAS + clopidogrel por 90 dias + controle intensivo dos fatores de risco; stent não é rotina.',
+    'Dupla antiagregação não é indicada a longo prazo.'
+  ]},
+  cardio: { n: '2. Cardioembolismo', c: '#dc2626', s: [
+    'FA: anticoagulante oral direto (DOAC), preferido à varfarina — exceto prótese mecânica ou estenose mitral reumática moderada/grave (aí varfarina).',
+    'Quando começar (ELAN, 2023): até 48 h em AVC leve ou moderado; dias 6–7 em AVC grande. Antes, sempre TC/RM para excluir transformação hemorrágica importante.',
+    'Não associar antiagregante ao anticoagulante de rotina.',
+    'Endocardite infecciosa: NÃO anticoagular — antibiótico e avaliação cirúrgica.',
+    'Fonte de médio risco isolada = cardioembolismo "possível": discutir caso a caso.'
+  ]},
+  pequeno: { n: '3. Oclusão de pequenos vasos (lacunar)', c: '#7c3aed', s: [
+    'Antiagregante (AAS ou clopidogrel); AVC menor ou AIT de alto risco precoce: AAS + clopidogrel por 21 dias e depois um só.',
+    'O pilar é o controle da PA (< 130/80), estatina, diabetes e tabagismo.',
+    'Procure outros sinais de doença de pequenos vasos na RM (leucoaraiose, micro-hemorragias).'
+  ]},
+  outra: { n: '4. Outra etiologia determinada', c: '#0d9488', s: [
+    'Tratar a causa específica.',
+    'Dissecção cervical: antiagregante ou anticoagulante (eficácia semelhante) por 3–6 meses, com controle de imagem.',
+    'Síndrome antifosfolípide confirmada: varfarina com INR 2–3 (DOAC não é recomendado).',
+    'Vasculite: investigação com reumatologia/neurologia e imunossupressão.'
+  ]},
+  indet: { n: '5. Etiologia indeterminada', c: '#d97706', s: [
+    'Três situações: duas ou mais causas possíveis, investigação negativa (criptogênico / ESUS se o infarto parece embólico), ou investigação incompleta.',
+    'ESUS: antiagregação — anticoagular "às cegas" não foi superior nos ensaios.',
+    'Aprofundar a busca: Holter prolongado ou monitor implantável (FA paroxística), eco transesofágico, RM cardíaca.',
+    'Forame oval patente em < 60 anos sem outra causa: discutir o fechamento percutâneo com o paciente.'
+  ]}
+};

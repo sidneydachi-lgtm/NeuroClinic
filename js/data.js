@@ -15,7 +15,8 @@ window.PROTOCOLOS = [
         'Definir LKW: último momento em que o paciente foi visto bem (não é a hora em que foi encontrado).',
         'Glicemia capilar imediata (hipoglicemia imita AVC).',
         'ABC, sinais vitais, monitor, 2 acessos venosos. Não atrasar a imagem por exames laboratoriais.',
-        'NIHSS (aba Escalas) e peso estimado.'
+        'NIHSS (aba Escalas) e peso estimado.',
+        'Classificação clínica de Bamford (TACS/PACS/LACS/POCS) — ajuda a prever o vaso: Escalas → Bamford.'
       ]},
       { t: '2. Imagem', tipo: 'acao', itens: [
         'TC de crânio sem contraste (meta porta-imagem ≤ 20–25 min).',
@@ -55,7 +56,8 @@ window.PROTOCOLOS = [
         'Profilaxia de TVP: compressão pneumática intermitente.',
         'Sem trombólise: AAS 160–325 mg em 24–48 h.',
         'AVC menor (NIHSS ≤ 3) ou AIT de alto risco (ABCD² ≥ 4): AAS + clopidogrel por 21 dias.',
-        'Investigação etiológica: ECG/Holter (FA), ecocardiograma, Doppler de carótidas/angioTC, perfil lipídico, HbA1c.'
+        'Investigação etiológica (idealmente em até 48 h): ECG/Holter (FA), ecocardiograma, Doppler de carótidas/angioTC, perfil lipídico, HbA1c.',
+        'Classifique a causa pelo TOAST (Escalas → TOAST): a prevenção secundária muda conforme a etiologia.'
       ]}
     ],
     contra: [

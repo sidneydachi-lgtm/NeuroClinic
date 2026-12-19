@@ -2,7 +2,7 @@
 
 > Arquivo de retomada. Numa conversa nova com o Claude, diga "continua o NeuroClinic" e peça para ler este arquivo primeiro. Atualizar ao fim de cada sessão de trabalho.
 
-**Última atualização:** 17/12/2026, cache `neuroclinic-v12`
+**Última atualização:** 19/12/2026, cache `neuroclinic-v13`
 
 ## O que é
 Guia de bolso de neurologia para o rodízio de neurologia da residência, que começou em 01/12/2026. Para usar na enfermaria e no PS.
@@ -14,6 +14,7 @@ Guia de bolso de neurologia para o rodízio de neurologia da residência, que co
 - Exame neurológico guiado, com resumo para copiar na evolução, ilustrações do Gemini (Babinski, pupilas, Barré, Kernig/Brudzinski, Romberg, paralisia facial, posturas, Dix-Hallpike) e links de vídeos.
 - Fluxogramas: AVC isquêmico e hemorrágico, HSA, crise convulsiva e estado de mal, rebaixamento de consciência, cefaleia, meningite e encefalite, vertigem (HINTS), fraqueza aguda, delirium e leitura da TC.
 - Mapa do AVC com 4 abas: Territórios (lateral e medial), Vasos (Polígono de Willis + corte coronal da ACM: ACI, M1, lenticuloestriadas, M2, M3, M4, ACA, comunicantes, ACP, basilar, SCA, AICA, vertebrais, PICA, espinhal anterior, com a conduta de trombectomia por segmento), Áreas funcionais (Broca, Wernicke, motor, sensitivo, campo ocular, parietal, pré-frontal, visual, cerebelo, tronco) e Cortes (axial nos núcleos da base + mesencéfalo, ponte e bulbo com Weber, Claude/Benedikt, Parinaud, Foville/FLM, Millard-Gubler/locked-in, AICA, Wallenberg, Dejerine). Ideia inspirada no atlas The Folded Mind, com conteúdo e imagens próprios.
+- Classificações interativas de AVC: Bamford/OCSP (TACS, PACS, LACS, POCS → vaso provável e link pro mapa) e TOAST (5 categorias → prevenção secundária pela AHA/ASA 2021 + ELAN), com atalhos no protocolo de AVC.
 - Escalas (Glasgow, NIHSS, ABCD², ICH, CAM, MEEM com sugestão de palavras e frase, Rankin, Hunt-Hess/WFNS/Fisher, MRC, reflexos) e calculadoras (trombólise, estado de mal).
 - Botão "Perguntar ao Claude", que abre o app do Claude em vez de integrar por API.
 
